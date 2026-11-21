@@ -1,0 +1,44 @@
+---
+title: How this journal handles code, data and notes
+excerpt: >-
+  A short tour of the formatting available to every article: headings,
+  callouts, charts, code and quotations.
+category: technology
+tags:
+  - Writing
+  - Web
+publishedOn: 2026-11-10
+featured: false
+status: published
+sample: true
+---
+{% callout tone="note" %}
+Sample article. Use it as a reference while writing, then remove it.
+{% /callout %}
+
+Articles are written in the admin with a rich text editor and stored as Markdoc files in the repository, so every edit is versioned.
+
+## Charts
+
+A bar chart is a block with labels and values. It renders as accessible SVG with a data table for screen readers.
+
+{% chart title="Reading time by article length" labels="600 words,1200 words,2400 words" values="3,6,12" unit="minutes" /%}
+
+## Code
+
+Code blocks are highlighted automatically.
+
+```python
+def reading_time(words: int, wpm: int = 220) -> int:
+    return max(1, round(words / wpm))
+```
+
+## Quotations
+
+> The best way to have a good idea is to have a lot of ideas.
+
+## Callouts
+
+{% callout tone="caution" %}
+Callouts come in three tones: note, insight and caution.
+{% /callout %}

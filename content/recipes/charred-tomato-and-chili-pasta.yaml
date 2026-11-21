@@ -1,0 +1,64 @@
+title: Charred tomato and chili pasta
+kind: dish
+cuisine: Italian, with heat
+signature: true
+experiment: false
+summary: >-
+  Blistered cherry tomatoes, garlic and chili folded through pasta with the
+  starchy cooking water. Twenty-five minutes, one pan, deep flavour.
+story: >-
+  Sample recipe. Replace it with the story behind one of your own dishes, or
+  switch off sample content in Site settings.
+servings: 2
+prepMinutes: 10
+cookMinutes: 15
+ingredients:
+  - group: Pasta
+    amount: 200
+    unit: g
+    item: spaghetti or bucatini
+    note: ''
+  - group: Pasta
+    amount: 1
+    unit: tbsp
+    item: flaky salt, for the pasta water
+    note: ''
+  - group: Sauce
+    amount: 300
+    unit: g
+    item: cherry tomatoes
+    note: halved
+  - group: Sauce
+    amount: 3
+    unit: tbsp
+    item: olive oil
+    note: ''
+  - group: Sauce
+    amount: 4
+    unit: clove
+    item: garlic
+    note: thinly sliced
+  - group: Sauce
+    amount: 1
+    unit: tsp
+    item: chili flakes
+    note: or one fresh chili, sliced
+  - group: To finish
+    amount: 30
+    unit: g
+    item: parmesan
+    note: finely grated
+  - group: To finish
+    amount: 0.5
+    unit: cup
+    item: basil leaves
+    note: torn
+steps:
+  - Bring a large pot of water to a boil and salt it well. Cook the pasta until two minutes short of the packet time.
+  - Meanwhile, heat the olive oil in a wide pan over high heat. Add the tomatoes cut side down and leave them untouched for three minutes until blistered and charred.
+  - Lower the heat, add the garlic and chili, and cook for one minute until fragrant without letting the garlic brown.
+  - Transfer the pasta to the pan with a ladle of cooking water. Toss over medium heat for two minutes until the sauce turns glossy and clings to the pasta.
+  - Take the pan off the heat, fold in the parmesan and basil, and adjust with more pasta water and salt.
+tips: Swap half the cherry tomatoes for a tablespoon of tomato paste when tomatoes are out of season.
+status: published
+sample: true

@@ -1,0 +1,12 @@
+domain: Business intelligence
+order: 3
+description: >-
+  Turning operational data into reporting that people use.
+skills:
+  - name: Power BI
+    context: Dashboards and DAX
+  - name: Business Intelligence
+    context: Reporting and performance tracking
+  - name: Microsoft Dynamics 365
+    context: CRM data and pipeline reporting
+status: published

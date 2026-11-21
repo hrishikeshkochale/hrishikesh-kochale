@@ -1,0 +1,51 @@
+title: RespondQik
+tagline: An AI-powered platform for managing proposal pursuits from solicitation to submission.
+year: '2026'
+stage: building
+categories:
+  - ai
+  - automation
+  - strategy
+context: entrepreneurial
+featured: true
+order: 1
+role: Founder and builder
+overview: >-
+  RespondQik brings an entire proposal pursuit into one workspace. A team
+  uploads a solicitation, and the platform extracts requirements and risks,
+  scores the bid, runs Gate 1 and Gate 2 reviews, generates a proposal
+  outline, and then evaluates, fixes, formats and exports the proposal.
+problem: ''
+whyItMatters: ''
+solution: >-
+  A single pursuit workflow with AI assistance at each stage: solicitation
+  intake, requirement and risk extraction, bid scoring, structured gate
+  reviews with exportable review decks, outline generation, and proposal
+  evaluation and formatting.
+audience: >-
+  Firms that compete for contracts through formal proposals. RespondQik is
+  designed to be sold to multiple firms, so every output is brand neutral and
+  can be personalized per firm.
+architecture: >-
+  A modular application with per-firm settings, feature flags for each
+  workspace area, and plan tiers (Basic, Professional and Enterprise) that
+  control which modules each firm can use.
+stack:
+  - Base44
+  - Large language models
+methodology: ''
+gallery: []
+challenges: ''
+lessons: ''
+results: ''
+roadmap:
+  - item: Company-specific Home view driven by firm settings
+    done: false
+  - item: Analytics, Deadlines, Library, Templates and Reports areas
+    done: false
+  - item: Team workspace
+    done: false
+  - item: Firm-level personalization of review deck exports
+    done: false
+status: published
+sample: false

@@ -1,0 +1,76 @@
+introduction: >-
+  I trained as a mechanical engineer. Since then, the systems I work with have
+  changed from machines to markets, data and software. Today I work in market
+  research for government technology and I study and build with AI. Outside
+  work, I sing, hike, cook, travel and follow sport.
+chapters:
+  - title: Engineering foundations
+    period: 2017 to 2021
+    body: >-
+      A Bachelor of Mechanical Engineering at Pimpri Chinchwad College of
+      Engineering, Savitribai Phule Pune University. The starting point:
+      systems, constraints and measurement.
+    sample: false
+  - title: From machines to projects
+    period: 2020 to 2022
+    body: >-
+      Project coordination at Sandvik Coromant in Pune, first as a project
+      management intern and then as a project coordinator, at a global
+      manufacturer of metal cutting tools.
+    sample: false
+  - title: Technology meets business
+    period: 2022 to 2023
+    body: >-
+      A Master of Science in Technology Management at the University of
+      Illinois Urbana-Champaign, connecting technology with the business
+      decisions that shape it.
+    sample: false
+  - title: Analysis in practice
+    period: 2023 to 2024
+    body: >-
+      A business analyst role at CodersData LLC, putting technology
+      management into practice.
+    sample: false
+  - title: Data, markets and intelligence
+    period: 2024 to today
+    body: >-
+      Market research for state and local government technology pursuits at
+      Creative Information Technology, Inc., alongside an Executive Master of
+      Science in Data Analytics at McDaniel College. Research, data and AI
+      come together here, and in products of my own such as RespondQik.
+    sample: false
+values:
+  - title: Keep learning
+    body: >-
+      An engineering degree, then technology management, then data analytics.
+      The subject changes; the habit of learning is the constant.
+    sample: true
+  - title: Build the thing
+    body: >-
+      Ideas are most useful once they become tools that other people can use.
+    sample: true
+  - title: Measure, then decide
+    body: >-
+      Good judgement starts with good evidence, whether the question is a bid
+      decision, a model, a recipe or a trail.
+    sample: true
+philosophy: >-
+  I am more than what I do for a living. I am a collection of ideas,
+  ambitions, experiences, passions, and an endless curiosity about the world.
+ambitions: ''
+aspirations: ''
+curiosities: []
+quotes: []
+scrapbook:
+  - caption: Pimpri Chinchwad College of Engineering
+    date: 2017 to 2021
+    reflection: Where the engineering chapter began.
+    sample: false
+  - caption: University of Illinois Urbana-Champaign
+    date: 2022 to 2023
+    reflection: Master of Science in Technology Management.
+    sample: false
+  - caption: McDaniel College
+    date: 2024 to 2026
+    reflection: Executive Master of Science in Data Analytics.
+    sample: false

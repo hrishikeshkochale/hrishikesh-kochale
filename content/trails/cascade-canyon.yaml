@@ -1,0 +1,15 @@
+name: Cascade Canyon
+park: Grand Teton National Park
+region: Wyoming
+date: '2026-08-14'
+goal: false
+difficulty: moderate
+distanceKm: 14.6
+gainM: 340
+profile: '2078, 2086, 2093, 2099, 2105, 2114, 2127, 2144, 2163, 2183, 2201, 2216, 2230, 2243, 2258, 2275, 2293, 2313, 2333, 2353, 2373, 2393, 2394, 2376, 2356, 2336, 2314, 2293, 2273, 2255, 2241, 2229, 2216, 2202, 2185, 2165, 2145, 2128, 2114, 2104, 2097, 2091, 2084, 2077'
+hours: 5
+photos: []
+journal: >-
+  Sample entry. A glacier-carved canyon between the highest peaks of the range.
+status: published
+sample: true

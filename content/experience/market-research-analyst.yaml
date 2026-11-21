@@ -1,0 +1,40 @@
+role: Market Research Analyst
+organization: Creative Information Technology, Inc. (CITI)
+organizationNote: IT services firm focused on government and human services modernization
+location: Falls Church, Virginia
+start: '2024'
+end: ''
+chapter: Turning market signals into pursuit decisions
+summary: >-
+  Market research and business development support for state and local
+  government technology pursuits. The work runs from finding and qualifying
+  opportunities to framing bid decisions for leadership and preparing the
+  material that supports a proposal.
+story: >-
+  Every opportunity starts as a set of signals: a solicitation, a budget, an
+  incumbent, a market. The job is to turn those signals into a clear
+  recommendation, quickly and with evidence.
+responsibilities:
+  - Research state and local government technology opportunities and the vendor landscapes around them
+  - Prepare Gate 1 bid and no-bid reviews that frame fit, requirements and risk for leadership
+  - Build competitive and subcontractor intelligence to inform teaming decisions
+  - Support conference strategy, from pre-event briefings to post-event lead follow-up
+  - Develop past performance case studies for proposals
+achievements: []
+initiatives:
+  - Programmatic generation of leadership decks, research workbooks and PDF briefings with Python
+skills:
+  - Market research
+  - Competitive intelligence
+  - Capture and bid analysis
+  - Python automation
+  - Data visualization
+focus:
+  - market-research
+  - bd-strategy
+  - govtech
+  - competitive-intel
+  - analytics
+  - automation
+status: published
+sample: false

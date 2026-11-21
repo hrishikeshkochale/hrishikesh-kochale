@@ -1,0 +1,27 @@
+intro: >-
+  Singing and listening. The Sound Room collects the artists, records and
+  recordings that have stayed with me.
+influences:
+  - name: A. R. Rahman
+    note: Sample entry. Name an artist who shaped how you hear music and say why.
+    sample: true
+  - name: Miles Davis
+    note: Sample entry.
+    sample: true
+records:
+  - title: Kind of Blue
+    artist: Miles Davis
+    year: 1959
+    story: Sample entry. The story behind an album that influenced you.
+    sample: true
+playlists: []
+recordings:
+  - title: Room tone in D
+    audio: /audio/sample-room-tone.mp3
+    recordedOn: '2026'
+    credit: Synthesized sample audio
+    story: >-
+      Sample audio so the player can be tried. Upload your own singing
+      recordings in the admin and this entry can be removed.
+    sample: true
+memories: []

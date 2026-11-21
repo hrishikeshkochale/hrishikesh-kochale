@@ -1,0 +1,15 @@
+name: Old Rag Mountain
+park: Shenandoah National Park
+region: Virginia
+date: '2025-10-12'
+goal: false
+difficulty: strenuous
+distanceKm: 15.1
+gainM: 736
+profile: '311, 331, 352, 375, 408, 455, 511, 567, 614, 653, 691, 733, 777, 820, 859, 894, 926, 953, 972, 981, 985, 989, 973, 941, 910, 871, 826, 786, 756, 737, 720, 696, 664, 631, 601, 576, 553, 530, 507, 486, 466, 443, 414, 382, 355, 337, 326, 313'
+hours: 6.5
+photos: []
+journal: >-
+  Sample entry. The rock scramble near the summit is the reason people come back. Replace this with your own trail notes, or upload a GPX file to have distance, gain and the profile calculated for you.
+status: published
+sample: true
