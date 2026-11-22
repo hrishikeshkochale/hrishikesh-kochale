@@ -2,29 +2,32 @@
 
 ## Color
 
-| Token | Dark (default) | Light (editorial) | Use |
-| --- | --- | --- | --- |
-| `--bg` | `#0B0D10` Obsidian | `#F5F2EB` Ivory | Page |
-| `--bg-raised` | `#12151A` | `#EDE9E0` | Panels, inputs |
-| `--fg` | `#F5F2EB` | `#0B0D10` | Primary text |
-| `--fg-muted` | `#8A9099` Slate | `#5B616B` | Secondary text (AA in both modes) |
-| `--line` | ivory at 12% | obsidian at 14% | Hairlines |
-| `--gold` | `#C6A87C` | `#7E6136` | The Person accent (text-safe in light mode) |
-| `--blue` | `#7098FF` | `#3A5BD0` | The Professional accent (text-safe in light mode) |
+The palette is taken from the portrait: a navy suit, a light blue shirt and warm light.
 
-Light mode deepens the gold and blue for text so every pairing meets WCAG 2.2 AA. The original palette values are kept for large display type and decorative strokes.
+| Token | Dark (default) | Light | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#0A1324` Navy | `#F4F7FB` | Page |
+| `--bg-raised` | `#111D33` | `#E7EDF5` | Panels, pipeline steps, inputs |
+| `--fg` | `#EAF0F8` Frost | `#0A1324` | Primary text |
+| `--fg-muted` | `#97A5BC` Steel | `#4A5670` | Secondary text (AA in both modes) |
+| `--line` | frost at 11% | navy at 13% | Hairlines and grids |
+| `--blue` | `#5AAEFF` Azure | `#1A5FD1` | The Professional: figures, career bars, links, focus |
+| `--gold` | `#F2B661` Amber | `#9A5A05` | The Person: hobbies, the second headline line, targets |
+| `--glow` | azure radial wash | lighter wash | Behind the hero portrait only |
+
+Light mode deepens azure and amber for text so every pairing meets WCAG 2.2 AA.
 
 ## Typography
 
 | Role | Family | Notes |
 | --- | --- | --- |
-| Display and reading | Newsreader (variable, wght 200 to 800, opsz 6 to 72) | Roman for the Professional, italic for the Person |
-| Interface and professional content | Archivo (variable, wght and wdth) | Labels, navigation, body on Work pages |
-| Data | IBM Plex Mono 400/500 | Numbers, dates, coordinates, code only |
+| Headings and figures | Archivo (variable, wght and wdth) | 600 to 700, stretched 104% to 116%, tight tracking. The technical voice. |
+| Standfirsts, prose and the Person | Newsreader (variable) | Ledes and case study prose in roman; anything personal in italic amber |
+| Dates and data | IBM Plex Mono 400/500 | Date ranges, step numbers, years on axes |
 
-Scale (px, after Bringhurst): 13, 15, 17, 21, 26, 34, 48, 64, 88, then fluid display `clamp(4rem, 11vw, 12.5rem)`.
+Display: `clamp(3.25rem, 9.6vw, 10.5rem)`; h1 `clamp(2.5rem, 5.4vw, 4.75rem)`; h2 `clamp(1.875rem, 3.4vw, 3rem)`; h3 `clamp(1.3125rem, 2vw, 1.75rem)`.
 
-Measure: body copy is capped at 66ch (sans) and 70ch (serif). Serif body uses line height 1.62, sans 1.55.
+Numbers in sentences are set apart with `<Figures>` so results can be scanned.
 
 ## Layout
 
@@ -32,12 +35,12 @@ Measure: body copy is capped at 66ch (sans) and 70ch (serif). Serif body uses li
 - Left aligned and ragged right everywhere. Center alignment is reserved for the intro.
 - Marginalia column: columns 10 to 12 on wide screens, flows inline below 1024px.
 
-## Components
+## Signature components
 
-- Links: underline drawn with `background-size` on hover and focus.
-- Buttons: text buttons with a 1px outline; primary uses the world accent.
-- Tags: small Archivo text in a 1px outline, 2px radius.
-- Focus: 2px outline in the current accent with 3px offset, always visible for keyboard users.
+- **Journey lanes** (`JourneyLanes`): education and career as two lanes on one time axis, compact in the hero, full on `/journey`.
+- **Pipeline** (`Pipeline`): how a project works, inline as connected chips in lists, as numbered steps on case studies.
+- **AI path** (`AiPath`): five steps from classical NLP to products, each with its headline figure.
+- **Portrait frame**: corner ticks in azure, no overlays on the face.
 
 ## Motion
 

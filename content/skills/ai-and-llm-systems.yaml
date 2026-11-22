@@ -1,0 +1,19 @@
+domain: AI and LLM systems
+order: 4
+description: >-
+  Language models put to work on long, messy documents, with retrieval to
+  keep the answers grounded and agents to keep the work moving.
+skills:
+  - name: Multi-agent systems
+    context: Opportunity tracking and fit scoring
+  - name: Retrieval-augmented generation
+    context: Summaries and criteria extraction from long RFPs
+  - name: Prompt engineering
+    context: Extraction, scoring and drafting prompts
+  - name: Document chunking
+    context: Preparing multi-hundred-page documents for retrieval
+  - name: LLM APIs
+    context: GPT-4 and Claude
+  - name: AI product design
+    context: RespondQik and ProcureIQ
+status: published

@@ -39,7 +39,7 @@ export function CapabilityMap({ domains }: { domains: CapabilityDomain[] }) {
                       aria-pressed={isActive}
                       onClick={() => setSelected({ domain: d.slug, skill: s.name })}
                       className={`border px-3 py-1.5 text-[0.9375rem] transition-colors ${
-                        isActive ? 'border-blue bg-blue text-[var(--obsidian)]' : 'border-line hover:border-blue hover:text-blue'
+                        isActive ? 'border-blue bg-blue text-bg' : 'border-line hover:border-blue hover:text-blue'
                       }`}
                       style={{ borderRadius: 2 }}
                     >

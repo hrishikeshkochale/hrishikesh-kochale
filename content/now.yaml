@@ -1,15 +1,18 @@
-updatedOn: 2026-11-21
+updatedOn: 2026-11-22
 building:
-  - RespondQik, an AI-powered platform for managing proposal pursuits from solicitation to submission
+  - RespondQik, an AI-powered platform for running proposal pursuits from solicitation to submission
+  - ProcureIQ, AI-assisted procurement intelligence
+  - The validation plan for Snout&About, a pet-centric social discovery platform
 learning:
   - Power BI and DAX, working toward certification
 reading: []
 listening: []
 exploring: []
 professionalInterests:
-  - Generative AI for research and proposal workflows
-  - Market intelligence for public sector technology
+  - Multi-agent LLM systems
   - Retrieval-augmented generation
+  - Machine learning for forecasting
+  - AI products for proposal and procurement work
 personalGoals: []
 experiments: []
 reflection: ''

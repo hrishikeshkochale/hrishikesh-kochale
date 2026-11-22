@@ -1,0 +1,69 @@
+title: MLB Bet Prediction Model
+tagline: An end-to-end machine learning pipeline that predicts MLB game outcomes and backtests them against historical odds.
+year: ''
+stage: completed
+categories:
+  - ml
+  - analytics
+context: personal
+featured: true
+order: 4
+role: Sole developer
+overview: >-
+  A Python pipeline that pulls historical play-by-play and team statistics
+  from the MLB Stats API, engineers features from them, trains and tunes
+  three families of classifiers, and then checks the predictions against
+  historical betting odds for return and calibration.
+problem: >-
+  Baseball outcomes are noisy, and a model that only looks accurate on the
+  data it was trained on is worse than useless. The question was whether
+  engineered matchup and form features could predict games out of sample,
+  and whether those predictions hold up against the market.
+whyItMatters: ''
+solution: ''
+audience: ''
+architecture: >-
+  Data from the MLB Stats API flows through a feature pipeline into
+  XGBoost, Random Forest and Logistic Regression classifiers. Models are
+  tuned with GridSearchCV inside 5-fold cross-validation, then evaluated on
+  held-out games and in rolling-window backtests against historical odds.
+methodology: >-
+  Features include pitcher matchup splits, rolling team-performance windows
+  over 5, 10 and 20 games, home and away differentials, bullpen usage and
+  park factors: more than 30 in all. Each model family is cross-validated
+  and tuned separately, and the backtest measures both return on investment
+  and probability calibration rather than accuracy alone.
+stack:
+  - Python
+  - Pandas
+  - Scikit-Learn
+  - XGBoost
+  - Jupyter
+  - MLB Stats API
+pipeline:
+  - Pull data from the MLB Stats API
+  - Engineer 30+ features
+  - Train XGBoost, Random Forest and Logistic Regression
+  - Tune with 5-fold CV and GridSearchCV
+  - Backtest against historical odds
+metrics:
+  - value: '~90%'
+    label: classification accuracy on out-of-sample test data
+    note: ''
+  - value: 30+
+    label: engineered features
+    note: ''
+  - value: '3'
+    label: model families compared
+    note: ''
+gallery: []
+challenges: ''
+lessons: ''
+results: >-
+  About 90% classification accuracy on out-of-sample test data. The code,
+  Jupyter notebooks and evaluation reports are published on GitHub so the
+  results can be reproduced.
+roadmap: []
+repoUrl: https://github.com/hrishikeshkochale/Dynamic-MLB-Betting-Model-Probabilistic-Sports-Forecasting-using-Market-Machine-Learning-Features
+status: published
+sample: false

@@ -100,7 +100,7 @@ export function Constellation({ interests, connections }: { interests: Interest[
       <div className="wrap grid-12 gap-y-12">
         <div className="col-span-12 lg:col-span-5">
           <h2 id="constellation-title" className="h2">
-            Everything <span className="person">connects.</span>
+            Everything connects.
           </h2>
           <p className="body-copy mt-6 text-muted">
             The interests are not separate hobbies and skills. Choose one to see where it meets the other world.

@@ -8,7 +8,7 @@ async function font(file: string) {
   return fs.readFile(path.join(process.cwd(), 'src/fonts/og', file));
 }
 
-/** The social preview: obsidian ground, the meridian, a serif title and a quiet footer. */
+/** The social preview: navy ground, the meridian, the title and a quiet footer. */
 export async function renderOg({ title, kicker, italic = false }: { title: string; kicker?: string; italic?: boolean }) {
   const [serif, serifItalic, sans, mono] = await Promise.all([
     font('newsreader-300.woff'),
@@ -19,16 +19,16 @@ export async function renderOg({ title, kicker, italic = false }: { title: strin
   const size = title.length > 60 ? 64 : title.length > 34 ? 80 : 104;
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#0B0D10', color: '#F5F2EB', position: 'relative', padding: '72px 80px', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <div style={{ position: 'absolute', top: 0, bottom: 0, left: 860, width: 1, background: '#C6A87C' }} />
-        <div style={{ position: 'absolute', left: 860, top: 0, right: 0, bottom: 0, display: 'flex', backgroundImage: 'linear-gradient(rgba(112,152,255,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(112,152,255,0.10) 1px, transparent 1px)', backgroundSize: '36px 36px' }} />
-        <div style={{ display: 'flex', fontFamily: 'Plex Mono', fontSize: 22, color: '#8A9099' }}>{kicker ?? 'hrishikesh kochale'}</div>
-        <div style={{ display: 'flex', maxWidth: 760, fontFamily: italic ? 'Newsreader Italic' : 'Newsreader', fontSize: size, lineHeight: 1.0, letterSpacing: -2, color: italic ? '#C6A87C' : '#F5F2EB' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#0A1324', color: '#EAF0F8', position: 'relative', padding: '72px 80px', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div style={{ position: 'absolute', top: 0, bottom: 0, left: 860, width: 2, background: '#5AAEFF' }} />
+        <div style={{ position: 'absolute', left: 860, top: 0, right: 0, bottom: 0, display: 'flex', backgroundImage: 'linear-gradient(rgba(90,174,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(90,174,255,0.12) 1px, transparent 1px)', backgroundSize: '36px 36px' }} />
+        <div style={{ display: 'flex', fontFamily: 'Plex Mono', fontSize: 22, color: '#97A5BC' }}>{kicker ?? 'hrishikesh kochale'}</div>
+        <div style={{ display: 'flex', maxWidth: 760, fontFamily: italic ? 'Newsreader Italic' : 'Archivo', fontSize: size, lineHeight: 1.0, letterSpacing: italic ? -2 : -3, color: italic ? '#F2B661' : '#EAF0F8' }}>
           {title}
         </div>
-        <div style={{ display: 'flex', fontFamily: 'Archivo', fontSize: 24, color: '#F5F2EB' }}>
+        <div style={{ display: 'flex', fontFamily: 'Archivo', fontSize: 24, color: '#EAF0F8' }}>
           Hrishikesh Kochale
-          <span style={{ color: '#8A9099', marginLeft: 16 }}>Building with intelligence. Living with curiosity.</span>
+          <span style={{ color: '#97A5BC', marginLeft: 16 }}>Data and AI analyst</span>
         </div>
       </div>
     ),

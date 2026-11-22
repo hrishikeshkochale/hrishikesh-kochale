@@ -2,27 +2,25 @@ name: Hrishikesh Kochale
 headlineProfessional: Building with intelligence.
 headlinePersonal: Living with curiosity.
 statement: >-
-  I explore the intersection of data, artificial intelligence, business, and
-  human experience. Beyond work, I find inspiration in music, mountains,
-  kitchens, stadiums, and unfamiliar places.
+  Data and AI analyst. I turn raw data into decisions with SQL, Python and
+  Power BI, build LLM systems that read the documents nobody has time for,
+  and step up to lead when the work needs an owner.
 narrative: >-
   I am more than what I do for a living. I am a collection of ideas,
   ambitions, experiences, passions, and an endless curiosity about the world.
 roleLine: >-
-  Market research analyst working across data analytics, artificial
-  intelligence and business strategy.
-location: Washington, DC region
-portraitAlt: Portrait of Hrishikesh Kochale
-email: ''
+  Data and AI analyst working in SQL, Python, Power BI, machine learning and
+  LLM systems, with master's degrees in data analytics and technology
+  management.
+portrait: /images/site/portrait.jpg
+portraitAlt: Hrishikesh Kochale in a navy suit and light blue shirt, smiling
+email: kochalehrishikesh@gmail.com
+linkedin: https://www.linkedin.com/in/hrishikesh-kochale/
+github: https://github.com/hrishikeshkochale
 socials: []
+resumeUpdatedOn: 2026-11-22
 openTo: []
-showSampleContent: true
+showSampleContent: false
 sections:
-  music: true
-  travel: true
-  hiking: true
-  cooking: true
-  sports: true
-  journal: true
-  lifeInData: true
+  journal: false
   assistant: true

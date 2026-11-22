@@ -1,59 +1,70 @@
 introduction: >-
-  I trained as a mechanical engineer. Since then, the systems I work with have
-  changed from machines to markets, data and software. Today I work in market
-  research for government technology and I study and build with AI. Outside
-  work, I sing, hike, cook, travel and follow sport.
+  I trained as a mechanical engineer and still work like one: take the
+  system apart, measure it, make it better. The systems changed, from
+  production lines to data pipelines, dashboards and language models. Today
+  I am a business analyst who builds multi-agent and retrieval-augmented AI
+  systems alongside SQL, Python and Power BI, and who leads the work when it
+  needs an owner. Outside work, I sing, hike, cook, travel and follow sport.
 chapters:
   - title: Engineering foundations
     period: 2017 to 2021
     body: >-
       A Bachelor of Mechanical Engineering at Pimpri Chinchwad College of
-      Engineering, Savitribai Phule Pune University. The starting point:
-      systems, constraints and measurement.
+      Engineering, Savitribai Phule Pune University, with a 3.6 GPA. Systems,
+      constraints and measurement: the way of thinking everything else is
+      built on.
     sample: false
-  - title: From machines to projects
+  - title: The first datasets
     period: 2020 to 2022
     body: >-
-      Project coordination at Sandvik Coromant in Pune, first as a project
-      management intern and then as a project coordinator, at a global
-      manufacturer of metal cutting tools.
+      Sandvik Coromant, first as a business analyst intern and then as a
+      business analyst. Data cleaning that cut errors by 20%, Alteryx and
+      SQL workflows, and automated resource allocation models that raised
+      production efficiency by 30% and lowered operating costs by 20%.
     sample: false
   - title: Technology meets business
     period: 2022 to 2023
     body: >-
       A Master of Science in Technology Management at the University of
-      Illinois Urbana-Champaign, connecting technology with the business
-      decisions that shape it.
+      Illinois Urbana-Champaign, Gies College of Business, with a 3.76 GPA.
+      Database management and data storytelling, and a first NLP project as
+      project lead: a sentiment classifier at 96% accuracy.
     sample: false
-  - title: Analysis in practice
+  - title: Pipelines and dashboards
     period: 2023 to 2024
     body: >-
-      A business analyst role at CodersData LLC, putting technology
-      management into practice.
+      CodersData LLC: ETL pipelines across 10+ APIs and data sources, and
+      real-time Power BI analytics for a dealer network of 200+ locations.
+      The point where analysis became engineering.
     sample: false
-  - title: Data, markets and intelligence
+  - title: AI in production
     period: 2024 to today
     body: >-
-      Market research for state and local government technology pursuits at
-      Creative Information Technology, Inc., alongside an Executive Master of
-      Science in Data Analytics at McDaniel College. Research, data and AI
-      come together here, and in products of my own such as RespondQik.
+      At Creative Information Technology, Inc., multi-agent and RAG systems
+      that cut opportunity review time by about 40% and manual RFP review by
+      about 60%, and ownership of pursuits worth more than $40M. Alongside
+      it, an Executive Master of Science in Data Analytics at McDaniel
+      College with a 3.96 GPA, and products of my own: RespondQik, ProcureIQ
+      and Snout&About.
     sample: false
 values:
-  - title: Keep learning
+  - title: Evidence before opinion
     body: >-
-      An engineering degree, then technology management, then data analytics.
-      The subject changes; the habit of learning is the constant.
-    sample: true
-  - title: Build the thing
+      Every recommendation starts with the data: a query, a model, a
+      backtest. Bid decisions, dashboards and forecasts all get the same
+      treatment.
+    sample: false
+  - title: Automate the repeatable
     body: >-
-      Ideas are most useful once they become tools that other people can use.
-    sample: true
-  - title: Measure, then decide
+      If a task is done twice, it is a candidate for a pipeline. That habit
+      cut manual RFP review by about 60% and report generation time by 20%.
+    sample: false
+  - title: Own the outcome
     body: >-
-      Good judgement starts with good evidence, whether the question is a bid
-      decision, a model, a recipe or a trail.
-    sample: true
+      Analysis only matters if someone acts on it. When the work needs an
+      owner, I step up: client conversations, demos, and pursuits worth more
+      than $40M.
+    sample: false
 philosophy: >-
   I am more than what I do for a living. I am a collection of ideas,
   ambitions, experiences, passions, and an endless curiosity about the world.
@@ -61,16 +72,4 @@ ambitions: ''
 aspirations: ''
 curiosities: []
 quotes: []
-scrapbook:
-  - caption: Pimpri Chinchwad College of Engineering
-    date: 2017 to 2021
-    reflection: Where the engineering chapter began.
-    sample: false
-  - caption: University of Illinois Urbana-Champaign
-    date: 2022 to 2023
-    reflection: Master of Science in Technology Management.
-    sample: false
-  - caption: McDaniel College
-    date: 2024 to 2026
-    reflection: Executive Master of Science in Data Analytics.
-    sample: false
+scrapbook: []

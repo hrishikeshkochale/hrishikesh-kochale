@@ -1,12 +1,17 @@
-domain: Business intelligence
-order: 3
+domain: BI and visualization
+order: 5
 description: >-
-  Turning operational data into reporting that people use.
+  Where analysis meets the people who act on it: dashboards, recurring
+  reports and charts that make the point on their own.
 skills:
   - name: Power BI
-    context: Dashboards and DAX
-  - name: Business Intelligence
-    context: Reporting and performance tracking
-  - name: Microsoft Dynamics 365
-    context: CRM data and pipeline reporting
+    context: Dashboards and 10+ recurring monthly reports
+  - name: Tableau
+    context: Interactive dashboards
+  - name: MS Dynamics
+    context: Pipeline and operations reporting
+  - name: Matplotlib and Seaborn
+    context: Charts in Python analysis
+  - name: Data storytelling
+    context: Coursework at Illinois, practice every week
 status: published

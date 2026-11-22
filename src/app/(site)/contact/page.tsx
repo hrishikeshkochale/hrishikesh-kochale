@@ -24,9 +24,9 @@ export default async function ContactPage() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])} />
       <header className="relative overflow-hidden pb-10 pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))]">
-        <Contours seed="contact" width={900} height={600} className="absolute -right-[8%] top-0 h-full w-[60%] text-gold opacity-[0.12]" levels={18} />
+        <Contours seed="contact" width={900} height={600} className="absolute -right-[8%] top-0 h-full w-[60%] text-blue opacity-[0.12]" levels={18} />
         <div className="wrap relative">
-          <h1 className="display max-w-[12ch] text-[clamp(3rem,8.5vw,8.5rem)]">
+          <h1 className="display max-w-[13ch] text-[clamp(2.75rem,6.6vw,7rem)]">
             Good things begin with a <span className="person text-gold">conversation.</span>
           </h1>
         </div>
@@ -67,12 +67,6 @@ export default async function ContactPage() {
                   <a href={settings.schedulingUrl} className="btn" target="_blank" rel="noopener">
                     Book a time to meet
                   </a>
-                </div>
-              ) : null}
-              {settings.location ? (
-                <div>
-                  <h2 className="label mb-2">Based in</h2>
-                  <p className="person font-serif text-[1.25rem]">{settings.location}</p>
                 </div>
               ) : null}
             </div>

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { LifeTimeline } from '@/components/data/LifeTimeline';
 import { Art } from '@/components/ui/Art';
 import { Contours } from '@/components/ui/Contours';
 import { JsonLd } from '@/components/ui/JsonLd';
@@ -8,50 +7,27 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Paragraphs } from '@/components/ui/Paragraphs';
 import { SampleBadge } from '@/components/ui/SampleBadge';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import {
-  getAchievements,
-  getDestinations,
-  getEducation,
-  getExperience,
-  getMoments,
-  getProfile,
-  getProjects,
-  getSettings,
-} from '@/lib/content';
+import { getEducation, getExperience, getProfile } from '@/lib/content';
+import { shortOrganization, shortRole } from '@/lib/journey';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
-import { buildTimeline } from '@/lib/timeline';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About',
-  description: 'The story behind the name: from mechanical engineering to technology management, data analytics and AI, and the life around the work.',
+  description: 'The story behind the name: from mechanical engineering to technology management, data analytics and AI systems, and the life around the work.',
   path: '/about',
   type: 'profile',
 });
 
 export default async function AboutPage() {
-  const [settings, profile, education, experience, achievements, moments, destinations, projects] = await Promise.all([
-    getSettings(),
-    getProfile(),
-    getEducation(),
-    getExperience(),
-    getAchievements(),
-    getMoments(),
-    getDestinations(),
-    getProjects(),
-  ]);
-
-  const events = buildTimeline({ education, experience, achievements, moments, destinations, projects });
+  const [profile, education, experience] = await Promise.all([getProfile(), getEducation(), getExperience()]);
   const current = experience.find((e) => !e.end);
+  const degrees = education.filter((e) => e.gpa);
 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])} />
       <PageHeader
-        title={
-          <>
-            The story behind <span className="person">the name.</span>
-          </>
-        }
+        title="The story behind the name."
         lede={profile?.introduction}
         aside={
           <dl className="space-y-5 text-[0.9375rem]">
@@ -65,25 +41,40 @@ export default async function AboutPage() {
               <div>
                 <dt className="meta">Today</dt>
                 <dd className="mt-1">
-                  {current.role}, {current.organization}
+                  {shortRole(current.role)}, {shortOrganization(current.organization)}
                 </dd>
               </div>
             ) : null}
-            {settings.location ? (
+            {degrees.length ? (
               <div>
-                <dt className="meta">Based in</dt>
-                <dd className="mt-1">{settings.location}</dd>
+                <dt className="meta">Degrees</dt>
+                <dd className="mt-1">
+                  {degrees.map((e) => (
+                    <span key={e.slug} className="block">
+                      {e.degree.replace(/^Executive Master of Science in /, 'Executive MS, ').replace(/^Master of Science in /, 'MS, ').replace(/^Bachelor of /, 'B.E., ')}{' '}
+                      <span className="mono text-muted">{e.gpa}</span>
+                    </span>
+                  ))}
+                </dd>
               </div>
             ) : null}
           </dl>
         }
-        art={<Contours seed="about" width={1000} height={600} className="absolute -right-[10%] top-0 h-full w-[70%] text-gold opacity-[0.12]" levels={20} />}
+        art={<Contours seed="about" width={1000} height={600} className="absolute -right-[10%] top-0 h-full w-[70%] text-blue opacity-[0.12]" levels={20} />}
       />
 
       {profile?.chapters.length ? (
         <section aria-labelledby="chapters" className="section">
           <div className="wrap">
-            <SectionHeading id="chapters" title="From machines to markets" note="Engineering, then technology, business, data and AI." />
+            <SectionHeading
+              id="chapters"
+              title="From machines to models"
+              note={
+                <Link href="/journey" className="link">
+                  The full timeline, with every result
+                </Link>
+              }
+            />
             <ol className="border-t border-line">
               {profile.chapters.map((c, i) => (
                 <li key={c.title} className="grid-12 gap-y-3 border-b border-line py-10">
@@ -92,20 +83,13 @@ export default async function AboutPage() {
                   <h3 className="h3 col-span-12 md:col-span-4">
                     {c.title} <SampleBadge show={c.sample} />
                   </h3>
-                  <Paragraphs text={c.body} className="body-copy col-span-12 text-[1.0625rem] text-muted md:col-span-5" />
+                  <Paragraphs text={c.body} className="body-copy col-span-12 text-[1.0625rem] text-fg/75 md:col-span-5" />
                 </li>
               ))}
             </ol>
           </div>
         </section>
       ) : null}
-
-      <section aria-labelledby="timeline" className="section border-t border-line">
-        <div className="wrap">
-          <SectionHeading id="timeline" title="The timeline" note="Education, work and life on one line. Choose a year to focus on it." />
-          <LifeTimeline events={events} />
-        </div>
-      </section>
 
       {profile?.philosophy ? (
         <section aria-label="Philosophy" className="section border-t border-line" data-world="person">
@@ -120,14 +104,14 @@ export default async function AboutPage() {
       {profile?.values.length ? (
         <section aria-labelledby="values" className="section border-t border-line">
           <div className="wrap">
-            <SectionHeading id="values" title="What guides the work" />
+            <SectionHeading id="values" title="How I work" />
             <ul className="grid gap-x-[var(--gutter)] gap-y-12 md:grid-cols-3">
               {profile.values.map((v) => (
                 <li key={v.title} className="border-t border-line pt-6">
                   <h3 className="h3">
                     {v.title} <SampleBadge show={v.sample} />
                   </h3>
-                  <Paragraphs text={v.body} className="mt-4 text-muted" />
+                  <Paragraphs text={v.body} className="mt-4 text-fg/75" />
                 </li>
               ))}
             </ul>
@@ -139,7 +123,7 @@ export default async function AboutPage() {
         <section aria-labelledby="ahead" className="section border-t border-line">
           <div className="wrap grid-12 gap-y-12">
             <h2 id="ahead" className="h2 col-span-12 lg:col-span-4">
-              What comes <span className="person">next</span>
+              What comes next
             </h2>
             <div className="col-span-12 space-y-10 lg:col-span-7 lg:col-start-6">
               {profile.ambitions ? (
@@ -205,13 +189,13 @@ export default async function AboutPage() {
 
       <section aria-label="Continue" className="border-t border-line">
         <div className="wrap grid gap-px py-16 sm:grid-cols-2">
-          <Link href="/work" data-world="professional" className="group py-6">
+          <Link href="/journey" data-world="professional" className="group py-6">
             <span className="meta">The professional story</span>
-            <span className="h2 mt-2 block transition-colors group-hover:text-blue">Ideas into Impact</span>
+            <span className="h2 mt-2 block transition-colors group-hover:text-blue">The journey</span>
           </Link>
-          <Link href="/life" data-world="person" className="group py-6 sm:text-right">
+          <Link href="/hobbies" data-world="person" className="group py-6 sm:text-right">
             <span className="meta">The rest of the story</span>
-            <span className="h2 person mt-2 block transition-colors group-hover:text-gold">Outside the Algorithm</span>
+            <span className="h2 person mt-2 block transition-colors group-hover:text-gold">Hobbies</span>
           </Link>
         </div>
       </section>

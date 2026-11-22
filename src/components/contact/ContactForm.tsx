@@ -118,10 +118,10 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
           {topics.map((t) => (
             <label
               key={t.value}
-              className={`flex cursor-pointer items-center gap-3 border px-4 py-3 transition-colors ${topic === t.value ? 'border-[var(--gold)] text-fg' : 'border-line text-muted hover:text-fg'}`}
+              className={`flex cursor-pointer items-center gap-3 border px-4 py-3 transition-colors ${topic === t.value ? 'border-blue text-fg' : 'border-line text-muted hover:text-fg'}`}
               style={{ borderRadius: 2 }}
             >
-              <input type="radio" name="topic" value={t.value} checked={topic === t.value} onChange={() => setTopic(t.value)} className="accent-[var(--gold)]" />
+              <input type="radio" name="topic" value={t.value} checked={topic === t.value} onChange={() => setTopic(t.value)} className="accent-[var(--blue)]" />
               {t.label}
             </label>
           ))}

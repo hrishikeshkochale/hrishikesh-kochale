@@ -1,0 +1,21 @@
+domain: Data engineering and cloud
+order: 2
+description: >-
+  Getting clean data to the right place on time, so the analysis downstream
+  can be trusted.
+skills:
+  - name: ETL pipelines
+    context: 10+ APIs and data sources integrated
+  - name: API integration
+    context: Source systems feeding analytics
+  - name: Snowflake
+    context: Cloud data warehousing
+  - name: PySpark
+    context: Large-scale data processing
+  - name: AWS
+    context: Cloud services
+  - name: Azure
+    context: Cloud services
+  - name: Git
+    context: Version control for code and notebooks
+status: published

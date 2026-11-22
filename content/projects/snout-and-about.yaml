@@ -1,0 +1,105 @@
+title: Snout&About
+tagline: 'A pet-centric social discovery platform: pet profiles, nearby matches, owner messaging and safe public playdates.'
+year: '2026'
+stage: poc
+categories:
+  - product
+  - research
+  - analytics
+context: entrepreneurial
+featured: true
+order: 2
+role: Concept and product lead
+overview: >-
+  Sniff. Socialize. Shop. Snout&About helps pet owners create profiles for
+  their pets, discover compatible pets nearby, match when the interest is
+  mutual, message the other owner and set up a safe playdate in a public
+  place. A pet-focused social feed brings people back between playdates.
+  The project is at the proof-of-concept stage: the features and targets
+  below are hypotheses to validate, not claims about a running service.
+problem: >-
+  Dog owners who want to socialize their dogs have no dedicated way to find
+  compatible dogs nearby, or to introduce themselves to the owners safely.
+whyItMatters: >-
+  A matching product only works when enough people are active in one place.
+  The proof of concept tests that risk first, alongside desirability,
+  usability, engagement, and safety and trust, before anything is built at
+  scale.
+solution: >-
+  Seven modules for the pilot: account and pet profiles; discovery with
+  distance, size and activity filters; like and pass matching, where only a
+  mutual match unlocks conversation; one-to-one messaging; a pet social feed;
+  safety tools with reporting, blocking and a moderation queue; and event
+  analytics across the whole funnel. Payments, loyalty points, subscription
+  boxes and AI compatibility scoring are deliberately out of scope.
+audience: >-
+  Adult dog owners who want to socialize their dogs and meet other pet
+  parents, starting in a single concentrated pilot area. Local dog groups,
+  shelters and event organizers are potential partners for building the
+  community. Cats and other pets can follow once dog matching works.
+architecture: >-
+  A mobile-first client, either React Native with Expo or a responsive React
+  web app; a Node.js and TypeScript API; PostgreSQL with geospatial support
+  for approximate-location discovery; managed object storage and a CDN for
+  photos; a realtime messaging service limited to matched accounts; and
+  privacy-conscious product analytics instrumented from day one. Exact home
+  coordinates are never exposed in discovery.
+stack:
+  - React Native or React
+  - Node.js
+  - TypeScript
+  - PostgreSQL with geospatial support
+  - Realtime messaging
+  - Product analytics
+pipeline:
+  - Create a pet profile
+  - Discover pets nearby
+  - Match when both say yes
+  - Message the owner
+  - Meet at a public playdate
+metrics:
+  - value: 70%+
+    label: of pilot users complete a profile
+    note: target
+  - value: 25%+
+    label: of active users get a mutual match within 14 days
+    note: target
+  - value: 50%+
+    label: of matched pairs exchange a message
+    note: target
+  - value: 30%+
+    label: of activated users return in week one
+    note: target
+methodology: >-
+  Validation runs in four layers: a discovery survey of 100 to 200 dog owners,
+  12 to 20 in-depth interviews, clickable prototype tests with 8 to 12 target
+  users, and a closed pilot with 50 to 100 owners in one local area, plus
+  conversations with 5 to 10 local groups or service providers. The plan
+  covers 16 weeks and ends with a go, iterate or stop decision against
+  pre-set thresholds for profile completion, discovery activation, mutual
+  matches, messaging, week-one retention and safety.
+gallery: []
+challenges: >-
+  Local liquidity: matching only works if enough owners are active in the
+  same area, so the pilot is deliberately concentrated. Safety and trust:
+  locations are approximate, only mutual interest unlocks messaging, and
+  reporting and moderation are in scope from the first release.
+lessons: ''
+results: ''
+roadmap:
+  - item: Discovery survey, interviews and a prioritized backlog
+    done: false
+  - item: Clickable prototype and usability tests
+    done: false
+  - item: 'Pilot build: profiles, discovery, matching, messaging, feed and admin'
+    done: false
+  - item: QA and safety review
+    done: false
+  - item: Closed pilot with one local community
+    done: false
+  - item: Go, iterate or stop decision
+    done: false
+  - item: 'Beyond the pilot: services, commerce, PawPoints loyalty and PawBox subscriptions'
+    done: false
+status: published
+sample: false

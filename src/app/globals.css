@@ -22,41 +22,44 @@
 
 :root,
 [data-theme='dark'] {
-  --obsidian: #0b0d10;
-  --ivory: #f5f2eb;
-  --champagne: #c6a87c;
-  --slate: #8a9099;
-  --electric: #7098ff;
+  /* Taken from the portrait: a navy suit, a light blue shirt, and warm light. */
+  --navy: #0a1324;
+  --frost: #eaf0f8;
+  --azure: #5aaeff;
+  --amber: #f2b661;
+  --steel: #97a5bc;
 
-  --bg: var(--obsidian);
-  --bg-raised: #12151a;
-  --bg-sunken: #08090b;
-  --fg: var(--ivory);
-  --fg-muted: var(--slate);
-  --line: rgb(245 242 235 / 0.12);
-  --line-strong: rgb(245 242 235 / 0.24);
-  --gold: var(--champagne);
-  --blue: var(--electric);
-  --gold-wash: rgb(198 168 124 / 0.12);
-  --blue-wash: rgb(112 152 255 / 0.1);
-  --grain-opacity: 0.07;
+  --bg: var(--navy);
+  --bg-raised: #111d33;
+  --bg-sunken: #070e1b;
+  --fg: var(--frost);
+  --fg-muted: var(--steel);
+  --line: rgb(234 240 248 / 0.11);
+  --line-strong: rgb(234 240 248 / 0.22);
+  --gold: var(--amber);
+  --blue: var(--azure);
+  --gold-wash: rgb(242 182 97 / 0.12);
+  --blue-wash: rgb(90 174 255 / 0.1);
+  --glow: radial-gradient(60% 70% at 78% 30%, rgb(90 174 255 / 0.16), transparent 70%);
+  --grain-opacity: 0.06;
   --accent: var(--fg);
   color-scheme: dark;
 }
 
 [data-theme='light'] {
-  --bg: var(--ivory);
-  --bg-raised: #ece8df;
-  --bg-sunken: #e6e1d6;
-  --fg: var(--obsidian);
-  --fg-muted: #5b616b;
-  --line: rgb(11 13 16 / 0.14);
-  --line-strong: rgb(11 13 16 / 0.28);
-  --gold: #7e6136;
-  --blue: #3a5bd0;
-  --gold-wash: rgb(198 168 124 / 0.22);
-  --blue-wash: rgb(112 152 255 / 0.14);
-  --grain-opacity: 0.05;
+  --bg: #f4f7fb;
+  --bg-raised: #e7edf5;
+  --bg-sunken: #dfe6f0;
+  --fg: var(--navy);
+  --fg-muted: #4a5670;
+  --line: rgb(10 19 36 / 0.13);
+  --line-strong: rgb(10 19 36 / 0.26);
+  --gold: #9a5a05;
+  --blue: #1a5fd1;
+  --gold-wash: rgb(242 182 97 / 0.2);
+  --blue-wash: rgb(26 95 209 / 0.08);
+  --glow: radial-gradient(60% 70% at 78% 30%, rgb(26 95 209 / 0.1), transparent 70%);
+  --grain-opacity: 0.04;
   color-scheme: light;
 }
 
@@ -96,8 +99,8 @@ body {
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--obsidian);
+  background: var(--blue);
+  color: var(--bg);
 }
 
 :focus-visible {
@@ -164,37 +167,41 @@ video {
 }
 
 .display {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: clamp(3.5rem, 11vw, 12.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.035em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-stretch: 116%;
+  font-size: clamp(3.25rem, 9.6vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
 }
 
 .h1 {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: clamp(2.75rem, 6.4vw, 5.5rem);
-  line-height: 0.96;
-  letter-spacing: -0.025em;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-stretch: 112%;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .h2 {
-  font-family: var(--font-serif);
-  font-weight: 350;
-  font-size: clamp(2.125rem, 4vw, 3.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-stretch: 110%;
+  font-size: clamp(1.875rem, 3.4vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .h3 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
-  line-height: 1.12;
-  letter-spacing: -0.012em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-stretch: 104%;
+  font-size: clamp(1.3125rem, 2vw, 1.75rem);
+  line-height: 1.16;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 
@@ -243,15 +250,25 @@ video {
 }
 
 .figure-num {
-  font-family: var(--font-serif);
-  font-weight: 300;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-stretch: 112%;
   font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   line-height: 0.9;
 }
 
+/* The personal voice: always Newsreader italic, whatever it sits inside. */
 .person {
+  font-family: var(--font-serif);
   font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: -0.012em;
+}
+
+.glow {
+  background-image: var(--glow);
 }
 
 .ink-gold {
@@ -490,8 +507,10 @@ video {
 }
 
 .prose h2 {
-  font-weight: 400;
-  font-size: 1.875rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-stretch: 108%;
+  font-size: 1.75rem;
   line-height: 1.15;
   letter-spacing: -0.015em;
   margin-top: 2.2em;
@@ -633,17 +652,17 @@ html[data-intro='1'] body {
   :root,
   [data-theme] {
     --bg: #fff;
-    --fg: #0b0d10;
-    --fg-muted: #4a4f57;
-    --line: #d6d3cc;
-    --line-strong: #b7b3aa;
-    --gold: #7e6136;
-    --blue: #2c4bb8;
+    --fg: #0a1324;
+    --fg-muted: #4a5670;
+    --line: #d5dce6;
+    --line-strong: #b4bfce;
+    --gold: #9a5a05;
+    --blue: #1a5fd1;
   }
   html,
   body {
     background: #fff !important;
-    color: #0b0d10 !important;
+    color: #0a1324 !important;
     font-size: 10.5pt;
   }
   .no-print,

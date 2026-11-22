@@ -1,0 +1,19 @@
+domain: Machine learning
+order: 3
+description: >-
+  Models that are tested before they are trusted: engineered features, cross
+  validation and backtests against reality.
+skills:
+  - name: Scikit-Learn
+    context: Classification pipelines
+  - name: XGBoost
+    context: Gradient boosted models for MLB outcomes
+  - name: Feature engineering
+    context: 30+ engineered features in the MLB model
+  - name: Cross-validation
+    context: 5-fold CV and GridSearchCV tuning
+  - name: Backtesting
+    context: Rolling-window ROI and calibration checks
+  - name: NLP
+    context: Naive Bayes sentiment classification at 96% accuracy
+status: published

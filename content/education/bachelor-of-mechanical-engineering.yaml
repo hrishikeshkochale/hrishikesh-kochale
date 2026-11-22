@@ -1,13 +1,14 @@
 degree: Bachelor of Mechanical Engineering
-institution: Savitribai Phule Pune University
-institutionDetail: Pimpri Chinchwad College of Engineering
-location: Pune, India
-start: '2017'
-end: '2021'
-gpa: ''
+institution: Pimpri Chinchwad College of Engineering (PCCOE)
+institutionDetail: Savitribai Phule Pune University
+location: ''
+start: 2017-08
+end: 2021-05
+gpa: '3.6'
 specialization: Mechanical engineering
 story: >-
-  The foundation: systems, constraints, measurement and design.
+  Systems, constraints and measurement. The engineering habit of asking how a
+  thing works, then how to make it work better, never left.
 research: ''
 coursework: []
 status: published

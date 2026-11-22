@@ -1,63 +1,52 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CapabilityMap, type CapabilityDomain } from '@/components/work/CapabilityMap';
-import { CareerTimeline, type Role } from '@/components/work/CareerTimeline';
-import { JourneyChart } from '@/components/work/JourneyChart';
-import { ResumeActions } from '@/components/work/ResumeActions';
+import { Figures } from '@/components/ui/Figures';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Paragraphs } from '@/components/ui/Paragraphs';
-import { SampleBadge } from '@/components/ui/SampleBadge';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { getAchievements, getEducation, getExperience, getGoals, getProjects, getSettings, getSkills } from '@/lib/content';
-import { formatPartialDate, formatRange } from '@/lib/dates';
+import { AiPath } from '@/components/work/AiPath';
+import { CapabilityMap, type CapabilityDomain } from '@/components/work/CapabilityMap';
+import { ResumeActions } from '@/components/work/ResumeActions';
+import { aiPath } from '@/lib/ai-path';
+import { getEducation, getExperience, getProjects, getSettings, getSkills } from '@/lib/content';
+import { formatRange } from '@/lib/dates';
 import { findEvidence } from '@/lib/evidence';
+import { shortOrganization } from '@/lib/journey';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Work: Ideas into Impact',
+  title: 'Expertise: analytics, machine learning and AI',
   description:
-    'Professional experience, education and capabilities of Hrishikesh Kochale across market research, data analytics, business intelligence, AI and technology strategy.',
+    'The technical skills of Hrishikesh Kochale, data and AI analyst: SQL, Python, Power BI, ETL, machine learning, RAG and multi-agent LLM systems, with the roles and projects that prove them.',
   path: '/work',
 });
 
-const KIND_LABEL: Record<string, string> = { milestone: 'Milestone', certification: 'Certification', award: 'Award', publication: 'Publication' };
+/** Evidence that the analyst also leads: each line is a fact from a role or project. */
+const LEADERSHIP = [
+  { text: 'Owned end-to-end pursuit of $40M+ in active opportunities, leading client communications, solution demos and retention.', source: 'CITI', href: '/journey#citi-business-analyst' },
+  { text: 'Project lead on the Twitter sentiment analysis at Illinois, which reached 96% classification accuracy.', source: 'Illinois', href: '/projects/twitter-sentiment-analysis' },
+  { text: 'Coordinated delivery through Jira and Agile ceremonies, prioritizing scope by business value and technical feasibility.', source: 'Sandvik Coromant', href: '/journey#sandvik-business-analyst' },
+  { text: 'Led a data cleaning initiative as an intern that reduced data-related errors by 20%.', source: 'Sandvik Coromant', href: '/journey#sandvik-business-analyst-intern' },
+  { text: 'Founder of RespondQik, and concept and product lead for the Snout&About proof of concept.', source: 'Projects', href: '/projects' },
+];
 
 export default async function WorkPage() {
-  const [settings, experience, education, skills, achievements, projects, goals] = await Promise.all([
+  const [settings, experience, education, skills, projects] = await Promise.all([
     getSettings(),
     getExperience(),
     getEducation(),
     getSkills(),
-    getAchievements(),
     getProjects(),
-    getGoals(),
   ]);
 
-  const current = experience.find((e) => !e.end);
-  const roles: Role[] = experience.map((e) => ({
-    slug: e.slug,
-    role: e.role,
-    organization: e.organization,
-    organizationNote: e.organizationNote,
-    location: e.location,
-    range: formatRange(e.start, e.end),
-    current: !e.end,
-    chapter: e.chapter,
-    summary: e.summary,
-    story: e.story,
-    responsibilities: e.responsibilities,
-    achievements: e.achievements,
-    initiatives: e.initiatives,
-    skills: e.skills,
-    focus: e.focus,
-    sample: e.sample,
-  }));
-
   const sources = [
-    ...experience.map((e) => ({ label: `${e.role}, ${e.organization}`, href: '/work#experience', terms: [...e.skills, ...e.initiatives, ...e.responsibilities] })),
-    ...projects.map((p) => ({ label: p.title, href: `/lab/${p.slug}`, terms: [...p.stack, p.tagline ?? '', p.architecture ?? ''] })),
+    ...experience.map((e) => ({
+      label: `${e.role.split(',')[0]}, ${shortOrganization(e.organization)}`,
+      href: `/journey#${e.slug}`,
+      terms: [...e.skills, ...e.initiatives, ...e.responsibilities, ...e.achievements],
+    })),
+    ...projects.map((p) => ({ label: p.title, href: `/projects/${p.slug}`, terms: [...p.stack, ...p.pipeline, p.tagline ?? '', p.architecture ?? '', p.methodology ?? ''] })),
   ];
   const domains: CapabilityDomain[] = skills.map((d) => ({
     slug: d.slug,
@@ -66,64 +55,120 @@ export default async function WorkPage() {
     skills: d.skills.map((s) => ({ name: s.name, context: s.context, evidence: findEvidence(s.name, sources) })),
   }));
 
-  const learning = goals.filter((g) => !g.achieved && (g.area === 'learning' || g.area === 'professional'));
+  const results = experience
+    .filter((e) => e.headline?.value)
+    .map((e) => ({ value: e.headline!.value!, label: e.headline!.label ?? '', source: shortOrganization(e.organization), href: `/journey#${e.slug}` }));
+  const projectResults = projects.flatMap((p) =>
+    p.metrics.filter((m) => m.value && !m.note).slice(0, 1).map((m) => ({ value: m.value, label: m.label, source: p.title, href: `/projects/${p.slug}` })),
+  );
 
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Expertise', path: '/work' }])} />
       <PageHeader
         world="professional"
-        title={<>Ideas into Impact.</>}
-        lede={
-          current
-            ? `${current.role} at ${current.organization}, working where research, data and AI meet business decisions.`
-            : settings.roleLine
-        }
+        title="Analyst first. Ready to lead."
+        lede="Five years of turning data into decisions, from production lines to language models. These are the tools I use every week, with the work that proves them."
         aside={<ResumeActions pdf={settings.resumePdf} linkedin={settings.linkedin} github={settings.github} />}
-        art={<div className="measure-grid absolute inset-0 opacity-60" />}
+        art={<div className="measure-grid absolute inset-0 opacity-50" />}
       >
         <nav aria-label="On this page" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
-          <a href="#experience" className="link-quiet">Experience</a>
+          <a href="#results" className="link-quiet">Results</a>
+          <a href="#ai-path" className="link-quiet">AI path</a>
+          <a href="#capabilities" className="link-quiet">Skills</a>
+          <a href="#lead" className="link-quiet">Leadership</a>
           <a href="#education" className="link-quiet">Education</a>
-          <a href="#capabilities" className="link-quiet">Capabilities</a>
-          <a href="#achievements" className="link-quiet">Achievements</a>
         </nav>
       </PageHeader>
 
-      <section aria-labelledby="experience" className="section">
+      <section aria-labelledby="results" className="section">
         <div className="wrap">
-          <SectionHeading id="experience" title="How the work grew" note="From engineering projects to market intelligence and AI products." />
-          <CareerTimeline roles={roles} />
+          <SectionHeading id="results" title="Results, in numbers" note="One headline figure per role and project. Every number links to where it came from." />
+          <ul className="grid gap-x-[var(--gutter)] gap-y-12 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-3">
+            {[...results, ...projectResults].map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} className="group block">
+                  <p className="figure-num text-[clamp(3rem,5vw,4.5rem)] text-blue">{r.value}</p>
+                  <p className="mt-3 max-w-[30ch] text-[1rem] leading-snug">{r.label}</p>
+                  <p className="meta mt-2 transition-colors group-hover:text-fg">{r.source}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="ai-path" className="section border-t border-line">
+        <div className="wrap">
+          <SectionHeading
+            id="ai-path"
+            title="How the AI work grew"
+            note="Classical NLP, then machine learning, formal training, LLM systems in production, and products."
+          />
+          <AiPath steps={aiPath} />
+        </div>
+      </section>
+
+      <section aria-labelledby="capabilities" className="section border-t border-line">
+        <div className="wrap">
+          <SectionHeading id="capabilities" title="The technical toolkit" note="Grouped by what the skills do together. Numbers show how many roles and projects use each one." />
+          <CapabilityMap domains={domains} />
+        </div>
+      </section>
+
+      <section aria-labelledby="lead" className="section border-t border-line">
+        <div className="wrap grid-12 gap-y-10">
+          <div className="col-span-12 lg:col-span-4">
+            <h2 id="lead" className="h2">
+              An analyst who will also lead.
+            </h2>
+            <p className="body-copy mt-6 text-fg/75">
+              Analysis is the craft. When the work needs an owner, I take it: the client conversation, the demo, the delivery plan.
+            </p>
+          </div>
+          <ol className="col-span-12 border-t border-line lg:col-span-7 lg:col-start-6">
+            {LEADERSHIP.map((l) => (
+              <li key={l.text} className="border-b border-line">
+                <Link href={l.href} className="group grid gap-2 py-5 sm:grid-cols-[1fr_9rem] sm:gap-6">
+                  <span className="text-[1.0625rem] leading-snug text-fg/85 transition-colors group-hover:text-fg">
+                    <Figures text={l.text} />
+                  </span>
+                  <span className="meta sm:text-right">{l.source}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section aria-labelledby="education" className="section border-t border-line">
         <div className="wrap">
-          <SectionHeading id="education" title="The academic journey" note="Three degrees, each one a step from machines toward data and decisions." />
-          <JourneyChart
-            spans={[
-              ...education.map((e) => ({ label: e.degree, sub: e.institution, start: e.start ?? '', end: e.end, kind: 'education' as const })),
-              ...experience.map((e) => ({ label: e.role, sub: e.organization, start: e.start ?? '', end: e.end || null, kind: 'work' as const })),
-            ]}
+          <SectionHeading
+            id="education"
+            title="Two master's degrees and an engineering foundation"
+            note={
+              <Link href="/journey" className="link">
+                See them on the timeline
+              </Link>
+            }
           />
-          <ul className="mt-16 grid gap-x-[var(--gutter)] gap-y-12 md:grid-cols-3">
+          <ul className="grid gap-x-[var(--gutter)] gap-y-12 md:grid-cols-3">
             {education.map((e) => (
               <li key={e.slug} className="border-t border-line pt-6">
                 <p className="mono text-[0.8125rem] text-muted">{formatRange(e.start, e.end)}</p>
-                <h3 className="h3 mt-3">
-                  {e.degree} <SampleBadge show={e.sample} />
-                </h3>
-                <p className="mt-2">{e.institution}</p>
-                {e.institutionDetail ? <p className="meta mt-1">{e.institutionDetail}</p> : null}
                 {e.gpa ? (
-                  <p className="mt-4 text-[0.9375rem] text-muted">
-                    GPA <span className="mono text-fg">{e.gpa}</span>
+                  <p className="mt-5 flex items-baseline gap-3">
+                    <span className="figure-num text-[3.25rem]">{e.gpa}</span>
+                    <span className="meta">GPA out of 4.0</span>
                   </p>
                 ) : null}
-                {e.story ? <p className="mt-4 text-[0.9375rem] text-muted">{e.story}</p> : null}
-                {e.research ? <Paragraphs text={e.research} className="mt-4 text-[0.9375rem]" /> : null}
+                <h3 className="h3 mt-5">{e.degree}</h3>
+                <p className="mt-2">{e.institution}</p>
+                {e.institutionDetail ? <p className="meta mt-1">{e.institutionDetail}</p> : null}
+                {e.story ? <p className="mt-4 text-[0.9375rem] text-fg/75">{e.story}</p> : null}
+                {e.research ? <Paragraphs text={e.research} className="mt-4 text-[0.9375rem] text-fg/75" /> : null}
                 {e.coursework.length ? (
-                  <ul className="mt-4 flex flex-wrap gap-2">
+                  <ul className="mt-5 flex flex-wrap gap-2" aria-label="Coursework">
                     {e.coursework.map((c) => (
                       <li key={c} className="tag">
                         {c}
@@ -137,80 +182,12 @@ export default async function WorkPage() {
         </div>
       </section>
 
-      <section aria-labelledby="capabilities" className="section border-t border-line">
-        <div className="wrap">
-          <SectionHeading id="capabilities" title="Capability map" note="Grouped by what the skills do together. Numbers show how many roles and projects use each one." />
-          <CapabilityMap domains={domains} />
-        </div>
-      </section>
-
-      <section aria-labelledby="achievements" className="section border-t border-line">
-        <div className="wrap">
-          <SectionHeading id="achievements" title="Milestones and achievements" />
-          {achievements.length ? (
-            <ol className="border-t border-line">
-              {achievements.map((a) => (
-                <li key={a.slug} className="grid-12 gap-y-2 border-b border-line py-6">
-                  <span className="mono col-span-12 text-[0.8125rem] text-muted md:col-span-2">{formatPartialDate(a.date)}</span>
-                  <span className="col-span-12 md:col-span-2">
-                    <span className="tag">{KIND_LABEL[a.kind]}</span>
-                  </span>
-                  <div className="col-span-12 md:col-span-8">
-                    <h3 className="text-[1.25rem] font-serif">
-                      {a.url ? (
-                        <a href={a.url} className="link" target="_blank" rel="noopener">
-                          {a.title}
-                        </a>
-                      ) : (
-                        a.title
-                      )}{' '}
-                      <SampleBadge show={a.sample} />
-                    </h3>
-                    <p className="mt-1 text-[0.9375rem] text-muted">{[a.issuer, a.description].filter(Boolean).join('. ')}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <EmptyState title="Achievements will appear here">Certifications, awards and milestones are added in the admin.</EmptyState>
-          )}
-          {learning.length ? (
-            <div className="mt-14 grid-12">
-              <h3 className="label col-span-12 mb-4 md:col-span-4">Working toward</h3>
-              <ul className="col-span-12 space-y-3 md:col-span-8">
-                {learning.map((g) => (
-                  <li key={g.slug} className="font-serif text-[1.25rem]">
-                    {g.title} <SampleBadge show={g.sample} />
-                    {g.note ? <span className="block font-sans text-[0.9375rem] text-muted">{g.note}</span> : null}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      {settings.openTo.length ? (
-        <section aria-labelledby="open-to" className="section border-t border-line">
-          <div className="wrap grid-12 gap-y-8">
-            <h2 id="open-to" className="h2 col-span-12 md:col-span-5">
-              Open to
-            </h2>
-            <ul className="col-span-12 space-y-2 font-serif text-[1.5rem] md:col-span-7">
-              {settings.openTo.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
-
       <section aria-label="Continue" className="border-t border-line" data-world="professional">
         <div className="wrap flex flex-wrap items-end justify-between gap-8 py-16">
           <div>
             <p className="meta">See the work itself</p>
-            <Link href="/lab" className="h2 mt-2 block transition-colors hover:text-blue">
-              The Innovation Lab
+            <Link href="/projects" className="h2 mt-2 block transition-colors hover:text-blue">
+              Projects
             </Link>
           </div>
           <Link href="/contact?topic=opportunity" className="btn">

@@ -14,6 +14,16 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    return [
+      { source: '/lab', destination: '/projects', permanent: true },
+      { source: '/lab/:slug', destination: '/projects/:slug', permanent: true },
+      { source: '/life', destination: '/hobbies', permanent: true },
+      { source: '/life/:section', destination: '/hobbies', permanent: true },
+      { source: '/life/:section/:slug', destination: '/hobbies', permanent: true },
+      { source: '/life-in-data', destination: '/journey', permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

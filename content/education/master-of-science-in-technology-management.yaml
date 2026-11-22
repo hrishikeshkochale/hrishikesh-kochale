@@ -1,15 +1,21 @@
 degree: Master of Science in Technology Management
 institution: University of Illinois Urbana-Champaign
 institutionDetail: Gies College of Business
-location: Urbana-Champaign, Illinois
+location: ''
 start: 2022-08
 end: 2023-08
-gpa: '3.79'
+gpa: '3.76'
 specialization: Technology management
 story: >-
-  The bridge from engineering to business: how technology is chosen, funded,
-  managed and brought to market.
-research: ''
-coursework: []
+  The bridge from engineering to business: how technology is chosen, managed
+  and brought to market, and how data makes the case for it.
+research: >-
+  Project lead on a Twitter sentiment analysis of airline customer feedback:
+  Python NLP and a Naive Bayes classifier at 96% accuracy.
+coursework:
+  - Database Management
+  - Project Management
+  - Data Storytelling
+  - Marketing Analytics
 status: published
 sample: false

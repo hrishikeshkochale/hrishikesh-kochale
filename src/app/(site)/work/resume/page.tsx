@@ -34,7 +34,7 @@ export default async function ResumePage() {
       <div className="wrap">
         <div className="no-print mb-10 flex flex-wrap items-center justify-between gap-4">
           <Link href="/work" className="link meta text-[0.9375rem]">
-            Back to Work
+            Back to Expertise
           </Link>
           <ResumeActions variant="toolbar" pdf={settings.resumePdf} />
         </div>
@@ -45,10 +45,9 @@ export default async function ResumePage() {
           className="group/resume mx-auto max-w-[52rem] border border-line bg-bg px-[clamp(1.25rem,5vw,4rem)] py-[clamp(2rem,5vw,4rem)] print:max-w-none print:border-0 print:p-0"
         >
           <header className="border-b border-line pb-8">
-            <h1 className="font-serif text-[clamp(2.25rem,5vw,3.5rem)] font-light leading-none tracking-[-0.02em]">{settings.name}</h1>
+            <h1 className="text-[clamp(2.25rem,5vw,3.25rem)] font-bold leading-none tracking-[-0.04em] [font-stretch:112%]">{settings.name}</h1>
             {settings.roleLine ? <p className="mt-4 max-w-[60ch] text-[1.0625rem]">{settings.roleLine}</p> : null}
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.875rem] text-muted">
-              {settings.location ? <li>{settings.location}</li> : null}
               {contacts.map((c) => (
                 <li key={c.href}>
                   <a href={c.href} className="link-quiet">
@@ -73,12 +72,11 @@ export default async function ResumePage() {
                   </div>
                   <p className="text-[0.9375rem]">
                     {e.organization}
-                    {e.location ? <span className="text-muted">, {e.location}</span> : null}
                   </p>
                   {e.summary ? <p className="mt-2 text-[0.9375rem] text-muted group-data-[compact=true]/resume:hidden">{e.summary}</p> : null}
                   {e.responsibilities.length || e.achievements.length ? (
                     <ul className="mt-2 list-disc space-y-1 pl-5 text-[0.9375rem] marker:text-muted group-data-[compact=true]/resume:hidden">
-                      {[...e.achievements, ...e.responsibilities].map((r) => (
+                      {(e.achievements.length ? e.achievements : e.responsibilities).map((r) => (
                         <li key={r}>{r}</li>
                       ))}
                     </ul>
@@ -102,7 +100,7 @@ export default async function ResumePage() {
                   <p className="text-[0.9375rem]">
                     {e.institution}
                     {e.institutionDetail ? <span className="text-muted">, {e.institutionDetail}</span> : null}
-                    {e.gpa ? <span className="text-muted">. GPA {e.gpa}</span> : null}
+                    {e.gpa ? <span className="text-muted">. GPA {e.gpa} / 4.0</span> : null}
                   </p>
                 </li>
               ))}

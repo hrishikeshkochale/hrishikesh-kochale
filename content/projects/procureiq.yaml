@@ -1,15 +1,32 @@
 title: ProcureIQ
-tagline: ''
+tagline: AI-assisted procurement intelligence that finds, reads and ranks new opportunities.
 year: ''
 stage: none
 categories:
   - ai
   - research
+  - product
 context: none
 featured: true
-order: 2
-gallery: []
+order: 3
+role: ''
+overview: >-
+  ProcureIQ applies language models to procurement research: gathering new
+  opportunities, reading the documents behind them and ranking them by fit,
+  so a team spends its time on the bids it can win.
+problem: ''
+whyItMatters: ''
+solution: ''
+audience: ''
+architecture: ''
 stack: []
+pipeline: []
+metrics: []
+methodology: ''
+gallery: []
+challenges: ''
+lessons: ''
+results: ''
 roadmap: []
 status: published
 sample: false

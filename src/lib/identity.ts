@@ -4,19 +4,19 @@
  */
 
 export const professionalIdentity = [
-  'Market Research Analyst',
-  'Data Analytics Professional',
-  'AI and Machine Learning Enthusiast',
-  'Business and Technology Strategist',
-  'Entrepreneurial Thinker',
+  'Data and AI Analyst',
+  'Business Analyst',
+  'Machine Learning Practitioner',
+  'LLM Systems Builder',
+  'Product Builder',
   'Problem Solver',
-  'Innovator and Technology Builder',
 ];
 
 export type Interest = { id: string; label: string; world: 'professional' | 'personal' };
 
 export const interests: Interest[] = [
   { id: 'ai', label: 'Artificial intelligence', world: 'professional' },
+  { id: 'ml', label: 'Machine learning', world: 'professional' },
   { id: 'genai', label: 'Generative AI and LLMs', world: 'professional' },
   { id: 'bi', label: 'Business intelligence', world: 'professional' },
   { id: 'data', label: 'Data science and analytics', world: 'professional' },
@@ -41,22 +41,23 @@ export type Connection = { a: string; b: string; note: string; href?: string };
 
 /** How the two worlds feed each other. Shown in the interest constellation. */
 export const connections: Connection[] = [
-  { a: 'sports', b: 'data', note: 'Sport becomes a dataset in the MLB Prediction and Analytics project and the prediction ledger.', href: '/life/sports' },
-  { a: 'cooking', b: 'product', note: 'A recipe and a product are both built the same way: try, taste, adjust, repeat.', href: '/life/cooking' },
-  { a: 'travel', b: 'market', note: 'Reading an unfamiliar place and reading an unfamiliar market start with the same questions.', href: '/life/travel' },
-  { a: 'hiking', b: 'research', note: 'Planning a route is strategy drawn on a topographic map.', href: '/life/hiking' },
-  { a: 'singing', b: 'music', note: 'Listening closely, then making something of his own.', href: '/life/music' },
-  { a: 'music', b: 'creative', note: 'The Sound Room collects the records and recordings that shaped him.', href: '/life/music' },
-  { a: 'cultures', b: 'travel', note: 'Food, music and language are the way into a new place.', href: '/life/travel' },
-  { a: 'learning', b: 'ai', note: 'An engineering degree, two master’s degrees, and the field keeps moving.', href: '/about' },
-  { a: 'learning', b: 'emerging', note: 'New tools are learned by building something with them.', href: '/lab' },
-  { a: 'entrepreneurship', b: 'product', note: 'RespondQik is a product built to be sold to many firms.', href: '/lab/respondqik' },
-  { a: 'genai', b: 'automation', note: 'Generative AI turns long manual workflows, such as proposals, into assisted ones.', href: '/lab' },
-  { a: 'genai', b: 'entrepreneurship', note: 'RespondQik applies language models to proposal pursuits.', href: '/lab/respondqik' },
+  { a: 'sports', b: 'ml', note: 'Baseball becomes a dataset in the MLB prediction model: 30+ features and a backtest against the odds.', href: '/projects/mlb-bet-prediction-model' },
+  { a: 'cooking', b: 'product', note: 'A recipe and a product are built the same way: try, taste, adjust, repeat.', href: '/hobbies#cooking' },
+  { a: 'travel', b: 'market', note: 'Reading an unfamiliar place and reading an unfamiliar market start with the same questions.', href: '/hobbies#travel' },
+  { a: 'hiking', b: 'research', note: 'Planning a route is strategy drawn on a topographic map.', href: '/hobbies#hiking' },
+  { a: 'singing', b: 'music', note: 'Listening closely, then making something of his own.', href: '/hobbies#music' },
+  { a: 'music', b: 'creative', note: 'Music and singing are the creative side of the same curiosity.', href: '/hobbies#music' },
+  { a: 'cultures', b: 'travel', note: 'Food, music and language are the way into a new place.', href: '/hobbies#travel' },
+  { a: 'learning', b: 'ai', note: 'An engineering degree, two master’s degrees, and a field that keeps moving.', href: '/journey' },
+  { a: 'learning', b: 'emerging', note: 'New tools are learned by building something with them.', href: '/projects' },
+  { a: 'entrepreneurship', b: 'product', note: 'RespondQik, ProcureIQ and Snout&About are products built from scratch.', href: '/projects' },
+  { a: 'genai', b: 'automation', note: 'RAG pipelines cut manual RFP review by about 60%.', href: '/work#ai-path' },
+  { a: 'genai', b: 'entrepreneurship', note: 'RespondQik applies language models to proposal pursuits.', href: '/projects/respondqik' },
   { a: 'bi', b: 'data', note: 'Power BI dashboards are where analysis meets the people who use it.', href: '/work' },
-  { a: 'market', b: 'research', note: 'Market research for government technology is the day job.', href: '/work' },
-  { a: 'ai', b: 'genai', note: 'From machine learning to language models.', href: '/lab' },
-  { a: 'creative', b: 'cooking', note: 'The kitchen is a lab with better smells.', href: '/life/cooking' },
+  { a: 'market', b: 'research', note: 'Market research, run on data and AI, is the day job.', href: '/journey' },
+  { a: 'ai', b: 'genai', note: 'From a Naive Bayes classifier in 2022 to multi-agent LLM systems today.', href: '/work#ai-path' },
+  { a: 'ml', b: 'data', note: 'Models are only as good as the features and the validation behind them.', href: '/projects/mlb-bet-prediction-model' },
+  { a: 'creative', b: 'cooking', note: 'The kitchen is a lab with better smells.', href: '/hobbies#cooking' },
 ];
 
 export type Intent = {
@@ -67,10 +68,10 @@ export type Intent = {
 
 /** "I'm here to..." intents and the journey each one suggests. */
 export const intents: Intent[] = [
-  { id: 'work', label: 'Explore your professional work', path: ['/work', '/work/resume', '/lab', '/contact'] },
-  { id: 'projects', label: 'Discover your projects', path: ['/lab', '/journal', '/contact'] },
-  { id: 'know', label: 'Get to know you', path: ['/about', '/life', '/now'] },
-  { id: 'adventures', label: 'Explore your adventures', path: ['/life', '/life/travel', '/life/hiking', '/life-in-data'] },
-  { id: 'thoughts', label: 'Read your thoughts', path: ['/journal', '/now', '/about'] },
-  { id: 'collaborate', label: 'Collaborate with you', path: ['/contact?topic=collaboration', '/lab', '/work'] },
+  { id: 'work', label: 'Explore your professional work', path: ['/work', '/journey', '/projects', '/contact'] },
+  { id: 'projects', label: 'Discover your projects', path: ['/projects', '/work', '/contact'] },
+  { id: 'resume', label: 'Review your résumé', path: ['/work/resume', '/journey', '/contact?topic=opportunity'] },
+  { id: 'know', label: 'Get to know you', path: ['/about', '/journey', '/hobbies'] },
+  { id: 'life', label: 'See your life outside work', path: ['/hobbies', '/about', '/now'] },
+  { id: 'collaborate', label: 'Collaborate with you', path: ['/contact?topic=collaboration', '/projects', '/work'] },
 ];

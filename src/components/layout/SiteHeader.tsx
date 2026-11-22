@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { lifeNav, primaryNav } from '@/lib/nav';
+import type { NavItem } from '@/lib/nav';
 import { emit } from './events';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -12,21 +12,18 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function SiteHeader({ name }: { name: string }) {
+export function SiteHeader({ name, nav }: { name: string; nav: NavItem[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [lifeOpen, setLifeOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
-  const lifeRef = useRef<HTMLLIElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const [shortcut, setShortcut] = useState('Ctrl K');
 
   // Close menus on navigation.
   if (lastPath !== pathname) {
     setLastPath(pathname);
-    setLifeOpen(false);
     setMenuOpen(false);
   }
 
@@ -46,25 +43,6 @@ export function SiteHeader({ name }: { name: string }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useEffect(() => {
-    if (!lifeOpen) return;
-    const onDoc = (e: MouseEvent) => {
-      if (!lifeRef.current?.contains(e.target as Node)) setLifeOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setLifeOpen(false);
-        lifeRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
-      }
-    };
-    document.addEventListener('mousedown', onDoc);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDoc);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [lifeOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -103,83 +81,31 @@ export function SiteHeader({ name }: { name: string }) {
         data-site-header
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-300 ${
           scrolled ? 'border-b border-line bg-bg' : 'border-b border-transparent bg-transparent'
-        } ${hidden && !lifeOpen ? '-translate-y-full' : 'translate-y-0'}`}
+        } ${hidden ? '-translate-y-full' : 'translate-y-0'}`}
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link href="/" className="group flex items-baseline gap-3" aria-label={`${name}, home`}>
-            <span className="font-serif text-[1.375rem] leading-none tracking-[-0.01em]">
-              Hrishikesh <span className="person ink-muted transition-colors group-hover:text-gold">Kochale</span>
+          <Link href="/" className="group flex items-center gap-3" aria-label={`${name}, home`}>
+            <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-[6px] bg-fg text-[0.8125rem] font-bold tracking-[-0.04em] text-bg transition-colors group-hover:bg-blue">
+              HK
             </span>
+            <span className="text-[1.0625rem] font-semibold leading-none tracking-[-0.02em] [font-stretch:108%]">{name}</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {primaryNav
+              {nav
                 .filter((item) => item.href !== '/')
-                .map((item) =>
-                  item.children ? (
-                    <li
-                      key={item.href}
-                      ref={lifeRef}
-                      className="relative"
-                      onMouseEnter={() => setLifeOpen(true)}
-                      onMouseLeave={() => setLifeOpen(false)}
+                .map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(pathname, item.href) ? 'page' : undefined}
+                      className="rounded-[4px] px-2.5 py-1.5 text-[0.9375rem] text-fg/85 transition-colors hover:bg-raised hover:text-fg aria-[current=page]:bg-raised aria-[current=page]:text-fg"
                     >
-                      <div className="flex items-center">
-                        <Link
-                          href={item.href}
-                          aria-current={isActive(pathname, item.href) ? 'page' : undefined}
-                          className="link-quiet px-2 py-2 text-[0.9375rem] aria-[current=page]:bg-[length:100%_1px]"
-                        >
-                          {item.label}
-                        </Link>
-                        <button
-                          type="button"
-                          className="-ml-1 grid h-8 w-6 place-items-center text-muted hover:text-fg"
-                          aria-expanded={lifeOpen}
-                          aria-controls="life-menu"
-                          aria-label="Life sections"
-                          onClick={() => setLifeOpen((o) => !o)}
-                        >
-                          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={`transition-transform ${lifeOpen ? 'rotate-180' : ''}`}>
-                            <path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.25" />
-                          </svg>
-                        </button>
-                      </div>
-                      <div
-                        id="life-menu"
-                        hidden={!lifeOpen}
-                        className="absolute left-1/2 top-full w-[22rem] -translate-x-1/2 pt-3"
-                        data-world="person"
-                      >
-                        <ul className="border border-line bg-bg p-2">
-                          {lifeNav.map((child) => (
-                            <li key={child.href}>
-                              <Link
-                                href={child.href}
-                                aria-current={isActive(pathname, child.href) ? 'page' : undefined}
-                                className="group flex items-baseline justify-between gap-4 px-3 py-2.5 hover:bg-raised"
-                              >
-                                <span className="text-[0.9375rem]">{child.label}</span>
-                                <span className="person font-serif text-[0.9375rem] text-muted group-hover:text-gold">{child.description}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </li>
-                  ) : (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        aria-current={isActive(pathname, item.href) ? 'page' : undefined}
-                        className="link-quiet px-2 py-2 text-[0.9375rem] aria-[current=page]:bg-[length:100%_1px]"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ),
-                )}
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </nav>
 
@@ -221,7 +147,7 @@ export function SiteHeader({ name }: { name: string }) {
           className="fixed inset-0 z-[70] overflow-y-auto bg-bg lg:hidden"
         >
           <div className="wrap flex h-[var(--header-h)] items-center justify-between">
-            <span className="font-serif text-[1.375rem]">Menu</span>
+            <span className="text-[1.0625rem] font-semibold">Menu</span>
             <button type="button" className="icon-btn" onClick={() => setMenuOpen(false)}>
               <span className="sr-only">Close menu</span>
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -231,26 +157,15 @@ export function SiteHeader({ name }: { name: string }) {
           </div>
           <nav aria-label="Mobile" className="wrap pb-16 pt-6">
             <ul className="space-y-1">
-              {primaryNav.map((item) => (
+              {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(pathname, item.href) ? 'page' : undefined}
-                    className="block py-1.5 font-serif text-[2.5rem] font-light leading-tight aria-[current=page]:text-gold"
+                    className="block py-1.5 text-[2.25rem] font-semibold leading-tight tracking-[-0.035em] [font-stretch:110%] aria-[current=page]:text-blue"
                   >
                     {item.label}
                   </Link>
-                  {item.children ? (
-                    <ul className="mb-3 ml-1 mt-1 grid grid-cols-2 gap-x-6 gap-y-1">
-                      {item.children.map((child) => (
-                        <li key={child.href}>
-                          <Link href={child.href} className="person block py-1 font-serif text-[1.25rem] text-muted">
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
                 </li>
               ))}
             </ul>

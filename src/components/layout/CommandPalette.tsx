@@ -5,7 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { PaletteItem } from '@/lib/nav';
 import { emit, on, safeStorage, setTheme, toast } from './events';
 
-const GROUP_ORDER: PaletteItem['group'][] = ['Pages', 'Projects', 'Journal', 'Life', 'Actions'];
+const GROUP_ORDER: PaletteItem['group'][] = ['Pages', 'Projects', 'Journal', 'Actions'];
 
 function score(item: PaletteItem, query: string): number {
   if (!query) return 1;

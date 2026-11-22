@@ -15,9 +15,9 @@ test('recruiters reach the résumé and contact within two clicks', async ({ pag
   await page.goto('/');
   if (isMobile) {
     await page.getByRole('button', { name: 'Open menu' }).click();
-    await page.getByRole('dialog', { name: 'Menu' }).getByRole('link', { name: 'Work', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Menu' }).getByRole('link', { name: 'Expertise', exact: true }).click();
   } else {
-    await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Work' }).click();
+    await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Expertise' }).click();
   }
   await expect(page).toHaveURL(/\/work$/);
   await page.getByRole('link', { name: 'Interactive résumé' }).click();
@@ -31,24 +31,31 @@ test('command palette opens with the keyboard and navigates', async ({ page, isM
   await page.keyboard.press('Control+k');
   const input = page.getByRole('combobox');
   await expect(input).toBeFocused();
-  await input.fill('innovation');
+  await input.fill('timeline');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/lab$/);
+  await expect(page).toHaveURL(/\/journey$/);
 });
 
-test('project filter narrows the list', async ({ page }) => {
-  await page.goto('/lab');
-  await page.getByRole('button', { name: /^Data analytics/ }).click();
-  await expect(page.getByText(/projects? in Data analytics/)).toBeVisible();
-  await expect(page).toHaveURL(/category=analytics/);
+test('the journey filters education and career', async ({ page }) => {
+  await page.goto('/journey');
+  await expect(page.getByRole('heading', { name: 'Executive Master of Science in Data Analytics' })).toBeVisible();
+  await page.getByRole('button', { name: 'Career', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Executive Master of Science in Data Analytics' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Business Analyst Intern' })).toBeVisible();
 });
 
-test('recipe servings rescale ingredient amounts', async ({ page }) => {
-  await page.goto('/life/cooking/charred-tomato-and-chili-pasta');
-  await expect(page.getByText('200 g')).toBeVisible();
-  await page.getByRole('button', { name: 'More servings' }).click();
-  await page.getByRole('button', { name: 'More servings' }).click();
-  await expect(page.getByText('400 g')).toBeVisible();
+test('project case studies show how the work flows', async ({ page }) => {
+  await page.goto('/projects/snout-and-about');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Snout&About');
+  await expect(page.getByRole('list', { name: 'How Snout&About works' })).toBeVisible();
+  await expect(page.getByText('target').first()).toBeVisible();
+});
+
+test('old addresses redirect to the new pages', async ({ page }) => {
+  await page.goto('/lab/respondqik');
+  await expect(page).toHaveURL(/\/projects\/respondqik$/);
+  await page.goto('/life/travel');
+  await expect(page).toHaveURL(/\/hobbies$/);
 });
 
 test('contact form validates before sending', async ({ page }) => {
@@ -71,7 +78,7 @@ test('unknown pages show the custom 404', async ({ page }) => {
   await expect(page.getByText('Off the')).toBeVisible();
 });
 
-test('theme toggle switches to the light editorial mode', async ({ page }) => {
+test('theme toggle switches to light mode', async ({ page }) => {
   await page.goto('/about');
   await page.getByRole('button', { name: /Switch to light mode/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

@@ -1,0 +1,35 @@
+intro: >-
+  The rest of the story: music, mountains, kitchens, stadiums and unfamiliar
+  places. Warmer, slower, and just as curious.
+items:
+  - id: music
+    title: Music and singing
+    body: >-
+      I sing, and I listen widely. Music is where the analytical part of the
+      day switches off and something more instinctive takes over.
+    art: waveform
+  - id: travel
+    title: Travel and new cultures
+    body: >-
+      New places, and the food, music and language that come with them.
+      Reading an unfamiliar place takes the same curiosity as reading an
+      unfamiliar dataset.
+    art: contours
+  - id: hiking
+    title: Hiking
+    body: >-
+      Trails and long climbs. Planning a route is strategy drawn on a
+      topographic map; walking it is the reward.
+    art: peaks
+  - id: cooking
+    title: Cooking
+    body: >-
+      The kitchen is a lab with better smells: try, taste, adjust, repeat.
+      It is the same loop I use to build products.
+    art: table
+  - id: sports
+    title: Sports
+    body: >-
+      I follow sport closely, and sometimes it turns into a dataset, as it
+      did in the MLB prediction model.
+    art: pitch

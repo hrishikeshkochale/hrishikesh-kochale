@@ -1,0 +1,17 @@
+domain: Analytics and SQL
+order: 1
+description: >-
+  The core of the work: asking a precise question of the data and answering
+  it quickly enough to matter.
+skills:
+  - name: SQL
+    context: 50+ ad hoc queries a month for feature validation and decisions
+  - name: Python
+    context: Pandas and NumPy for analysis and automation
+  - name: R
+    context: Statistical analysis
+  - name: Excel
+    context: Modeling and reporting
+  - name: Alteryx
+    context: Custom macros and repeatable workflows
+status: published

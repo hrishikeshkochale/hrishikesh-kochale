@@ -1,8 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Contours } from '@/components/ui/Contours';
-
-type Stop = { label: string; coordinate: string };
+import type { ReactNode } from 'react';
 
 type Props = {
   name: string;
@@ -11,113 +9,96 @@ type Props = {
   statement?: string | null;
   portrait?: string | null;
   portraitAlt?: string | null;
-  stops: Stop[];
-  location?: string | null;
+  caption?: { left: string; right?: string } | null;
+  journey?: ReactNode;
 };
 
-/** A slow waveform drawn as one path: the music in the frame. */
-function waveform(width: number, height: number, seed = 3) {
-  const points: string[] = [];
-  for (let x = 0; x <= width; x += 4) {
-    const t = x / width;
-    const envelope = Math.sin(Math.PI * t) ** 1.5;
-    const y = height / 2 + envelope * (Math.sin(t * 38 + seed) * 0.55 + Math.sin(t * 91 + seed * 2) * 0.3 + Math.sin(t * 17) * 0.15) * (height / 2.2);
-    points.push(`${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`);
-  }
-  return points.join('');
+/** Corner ticks that frame the portrait like a viewfinder. */
+function Ticks() {
+  const tick = 'absolute h-4 w-4 border-blue';
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute -inset-2">
+      <span className={`${tick} left-0 top-0 border-l-2 border-t-2`} />
+      <span className={`${tick} right-0 top-0 border-r-2 border-t-2`} />
+      <span className={`${tick} bottom-0 left-0 border-b-2 border-l-2`} />
+      <span className={`${tick} bottom-0 right-0 border-b-2 border-r-2`} />
+    </span>
+  );
 }
 
-export function Hero({ name, headlineProfessional, headlinePersonal, statement, portrait, portraitAlt, stops, location }: Props) {
+export function Hero({ name, headlineProfessional, headlinePersonal, statement, portrait, portraitAlt, caption, journey }: Props) {
   const [first, ...rest] = name.split(' ');
   const last = rest.join(' ');
-  const current = stops[stops.length - 1];
 
   return (
-    <section aria-labelledby="hero-name" className="relative min-h-[100svh] overflow-hidden pt-[calc(var(--header-h)+clamp(2rem,6vh,4.5rem))]">
-      <div className="wrap grid-12 relative gap-y-12 pb-16">
-        <div className="col-span-12 lg:col-span-8">
-          {stops.length ? (
-            <ol className="mb-10 hidden flex-wrap items-center gap-x-4 gap-y-2 text-[0.75rem] text-muted sm:flex" aria-label="Places along the way">
-              {stops.map((s, i) => (
-                <li key={s.label} className="flex items-center gap-4">
-                  {i > 0 ? <span aria-hidden="true" className="block h-px w-8 bg-[var(--line-strong)]" /> : null}
-                  <span>
-                    <span className="mono">{s.coordinate}</span>
-                    <span className="sr-only"> {s.label}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          ) : null}
-
-          <h1 id="hero-name" className="display">
+    <section aria-labelledby="hero-name" className="glow relative overflow-hidden pt-[calc(var(--header-h)+clamp(2rem,6vh,4.5rem))]">
+      <div className="wrap grid-12 relative items-center gap-y-12 pb-14">
+        <div className="col-span-12 lg:col-span-7">
+          <h1 id="hero-name" className="display text-[clamp(3rem,7.4vw,8.25rem)]">
             <span className="block">{first}</span>
-            <span className="block pl-[8%]">{last}</span>
+            <span className="block text-blue">{last}</span>
           </h1>
 
-          <p className="mt-10 font-serif text-[clamp(1.75rem,3.4vw,3rem)] font-light leading-[1.06] tracking-[-0.02em]">
+          <p className="mt-9 text-[clamp(1.5rem,2.6vw,2.375rem)] font-semibold leading-[1.1] tracking-[-0.03em] [font-stretch:108%]">
             <span className="block">{headlineProfessional}</span>
             <span className="person block text-gold">{headlinePersonal}</span>
           </p>
 
-          {statement ? <p className="body-copy mt-8 max-w-[46ch] text-[1.125rem] leading-[1.6] text-muted">{statement}</p> : null}
+          {statement ? <p className="body-copy mt-7 max-w-[50ch] text-[1.125rem] leading-[1.6] text-fg/80">{statement}</p> : null}
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4">
-            <Link href="/work" data-world="professional" className="group flex items-baseline gap-3">
-              <span className="h-2 w-2 translate-y-[-2px] bg-blue" aria-hidden="true" />
-              <span className="link-quiet font-serif text-[1.375rem] group-hover:text-blue">The Professional</span>
+          <div className="mt-9 flex flex-wrap items-center gap-3" data-world="professional">
+            <Link href="/projects" className="btn btn-solid">
+              See the projects
             </Link>
-            <Link href="/life" data-world="person" className="group flex items-baseline gap-3">
-              <span className="h-2 w-2 translate-y-[-2px] rounded-full bg-gold" aria-hidden="true" />
-              <span className="link-quiet person font-serif text-[1.375rem] group-hover:text-gold">The Person</span>
+            <Link href="/journey" className="btn">
+              Walk the journey
             </Link>
           </div>
         </div>
 
-        <figure className="col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-4 lg:col-start-9 lg:mt-24">
-          <div className="relative aspect-[4/5] overflow-hidden bg-raised">
-            {portrait ? (
-              <Image
-                src={portrait}
-                alt={portraitAlt || `Portrait of ${name}`}
-                fill
-                priority
-                sizes="(min-width: 1024px) 30vw, 80vw"
-                className="object-cover grayscale-[15%]"
-              />
-            ) : (
-              <div className="absolute inset-0 grid place-items-center" role="img" aria-label={`Monogram of ${name}`}>
-                <span className="font-serif text-[clamp(6rem,14vw,11rem)] font-extralight leading-none tracking-[-0.06em] text-fg/90">
-                  {first[0]}
-                  <span className="person text-gold">{last[0]}</span>
-                </span>
-              </div>
-            )}
-            {/* Double exposure: measurement grid on the left half, contours on the right. */}
-            <div className="measure-grid pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-80 mix-blend-screen" aria-hidden="true" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 overflow-hidden" aria-hidden="true">
-              <Contours seed="hero-portrait" className="absolute inset-y-0 right-0 h-full w-[200%] max-w-none text-gold opacity-45" levels={18} peak={{ x: 0.7, y: 0.35, strength: 0.4 }} drift />
+        <figure className="col-span-10 col-start-2 sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-9">
+          <div className="relative">
+            <Ticks />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] bg-raised">
+              {portrait ? (
+                <Image
+                  src={portrait}
+                  alt={portraitAlt || `Portrait of ${name}`}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 80vw"
+                  className="object-cover object-[50%_30%]"
+                />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center" role="img" aria-label={`Monogram of ${name}`}>
+                  <span className="text-[clamp(6rem,14vw,11rem)] font-bold leading-none tracking-[-0.06em]">
+                    {first[0]}
+                    <span className="text-blue">{last[0]}</span>
+                  </span>
+                </div>
+              )}
             </div>
-            <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-gold/70" aria-hidden="true" />
-            <svg viewBox="0 0 400 60" className="pointer-events-none absolute inset-x-0 bottom-4 h-12 w-full text-fg/50" aria-hidden="true" preserveAspectRatio="none">
-              <path d={waveform(400, 60)} fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-            </svg>
           </div>
-          {current ? (
-            <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-[0.75rem] text-muted">
-              <span className="mono">{current.coordinate}</span>
-              <span>{location || current.label}</span>
+          {caption ? (
+            <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-[0.8125rem] text-muted">
+              <span>{caption.left}</span>
+              {caption.right ? <span className="mono">{caption.right}</span> : null}
             </figcaption>
           ) : null}
         </figure>
       </div>
 
-      <div className="wrap pb-8" aria-hidden="true">
-        <div className="flex items-center gap-4 text-[0.75rem] text-muted">
-          <span className="block h-px w-16 bg-[var(--line-strong)]" />
-          Scroll to meet him
+      {journey ? (
+        <div className="wrap pb-12">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+            <p className="text-[0.9375rem] font-semibold">Education and career, 2017 to today</p>
+            <Link href="/journey" className="link meta text-[0.875rem]">
+              The full timeline
+            </Link>
+          </div>
+          {journey}
         </div>
-      </div>
+      ) : null}
     </section>
   );
 }

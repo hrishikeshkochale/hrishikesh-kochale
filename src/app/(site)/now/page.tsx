@@ -4,40 +4,36 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { Paragraphs } from '@/components/ui/Paragraphs';
 import { RelativeDays } from '@/components/ui/RelativeDays';
 import { SampleBadge } from '@/components/ui/SampleBadge';
-import { getBooks, getNow, getProjects } from '@/lib/content';
+import { getNow, getProjects } from '@/lib/content';
 import { formatPartialDate } from '@/lib/dates';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: "What I'm Up To Now",
+  title: "What I'm up to now",
   description: 'What Hrishikesh Kochale is building, learning, reading, listening to and exploring right now.',
   path: '/now',
 });
 
 export default async function NowPage() {
-  const [now, books, projects] = await Promise.all([getNow(), getBooks(), getProjects()]);
+  const [now, projects] = await Promise.all([getNow(), getProjects()]);
   if (!now) {
     return (
       <div className="wrap section pt-40">
-        <h1 className="h1">What I&rsquo;m Up To Now.</h1>
+        <h1 className="h1">What I&rsquo;m up to now.</h1>
         <p className="lede mt-6">The Now page has not been written yet.</p>
       </div>
     );
   }
 
-  const reading = [
-    ...now.reading.map((r) => ({ title: r, sample: false })),
-    ...books.filter((b) => b.state === 'reading').map((b) => ({ title: `${b.title}, ${b.author}`, sample: b.sample })),
-  ];
-  const building = projects.filter((p) => p.stage === 'building');
+  const reading = now.reading.map((r) => ({ title: r, sample: false }));
 
   const groups: { label: string; items: { title: string; sample?: boolean; href?: string }[]; world: 'professional' | 'person' }[] = [
     {
       label: 'Building',
       world: 'professional',
       items: now.building.map((b) => {
-        const match = building.find((p) => b.toLowerCase().includes(p.title.toLowerCase()));
-        return { title: b, href: match ? `/lab/${match.slug}` : undefined };
+        const match = projects.find((p) => b.toLowerCase().includes(p.title.toLowerCase()));
+        return { title: b, href: match ? `/projects/${match.slug}` : undefined };
       }),
     },
     { label: 'Learning', world: 'professional', items: now.learning.map((t) => ({ title: t })) },
@@ -55,11 +51,11 @@ export default async function NowPage() {
       <header className="border-b border-line pb-14 pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))]">
         <div className="wrap grid-12 gap-y-10">
           <h1 className="h1 col-span-12 lg:col-span-8">
-            What I&rsquo;m Up To <span className="person">Now.</span>
+            What I&rsquo;m up to now.
           </h1>
           <div className="col-span-12 self-end lg:col-span-4 lg:border-l lg:border-line lg:pl-6">
             <p className="meta">Last updated</p>
-            <p className="mt-1 font-serif text-[1.75rem] leading-tight">
+            <p className="mt-1 text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">
               <time dateTime={now.updatedOn}>{formatPartialDate(now.updatedOn, 'long')}</time>
             </p>
             <p className="meta mt-2">
@@ -82,7 +78,7 @@ export default async function NowPage() {
                 <dd className="mt-4">
                   <ul className="space-y-3">
                     {g.items.map((item) => (
-                      <li key={item.title} className={`font-serif text-[clamp(1.375rem,2.2vw,1.75rem)] leading-snug ${g.world === 'person' ? 'person' : ''}`}>
+                      <li key={item.title} className={`leading-snug ${g.world === 'person' ? 'person text-[clamp(1.375rem,2.2vw,1.75rem)]' : 'text-[clamp(1.125rem,1.6vw,1.375rem)] font-medium tracking-[-0.015em]'}`}>
                         {item.href ? (
                           <Link href={item.href} className="link-quiet hover:text-blue">
                             {item.title}

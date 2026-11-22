@@ -1,0 +1,39 @@
+role: Business Analyst
+organization: CodersData LLC
+organizationNote: ''
+location: ''
+start: 2023-09
+end: 2024-08
+chapter: Pipelines first, dashboards second
+summary: >-
+  Built the data plumbing and the analytics on top of it: ETL pipelines
+  across 10+ APIs and data sources, and real-time Power BI reporting for a
+  dealer network of 200+ locations.
+story: >-
+  A dashboard is only as good as the data that reaches it. This is where the
+  analyst work turned into engineering work.
+responsibilities:
+  - Build and maintain ETL pipelines integrating 10+ APIs and data sources
+  - Write user stories and acceptance criteria for Power BI dashboard enhancements
+  - Partner with engineering on testing and user acceptance testing
+  - Run ad hoc SQL analysis to validate features and support stakeholder decisions
+achievements:
+  - Improved data flow by 35% with ETL pipelines across 10+ APIs and sources
+  - Delivered real-time analytics across 200+ dealer locations, increasing operational efficiency by 30%
+  - Ran 50+ ad hoc SQL queries a month, improving decision-making speed by 25%
+headline:
+  value: 35%
+  label: better data flow from ETL pipelines across 10+ sources
+initiatives: []
+skills:
+  - ETL pipelines
+  - API integration
+  - SQL
+  - Power BI
+  - User stories and UAT
+focus:
+  - analytics
+  - data-engineering
+  - bi
+status: published
+sample: false

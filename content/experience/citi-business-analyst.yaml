@@ -1,0 +1,51 @@
+role: Business Analyst, Market Research and Business Development
+organization: Creative Information Technology, Inc. (CITI)
+organizationNote: IT services and consulting firm
+location: ''
+start: 2024-09
+end: ''
+chapter: Analysis, pursuit ownership and applied AI
+summary: >-
+  I find, qualify and win new business, and I build the AI systems that make
+  the research faster. The analysis decides which opportunities are worth
+  pursuing; then I own the pursuit, from the first client conversation to
+  the final demo.
+story: >-
+  This role is where analysis meets ownership. The numbers say which
+  opportunities fit, someone still has to lead the pursuit, and anything
+  repetitive in between is a candidate for automation. I do all three.
+responsibilities:
+  - Identify, qualify and progress new contracting opportunities across multiple markets
+  - Own active pursuits end to end, leading client communications, solution demos and retention conversations
+  - Design multi-agent LLM systems that track new solicitations and score them for fit
+  - Build retrieval-augmented generation pipelines that summarize long RFPs and extract evaluation and compliance criteria
+  - Maintain Power BI and MS Dynamics dashboards and 10+ recurring monthly reports
+achievements:
+  - Owned end-to-end pursuit of $40M+ in active opportunities
+  - Qualified and progressed 15+ opportunities, contributing $2M+ in pipeline revenue
+  - Cut opportunity review time by about 40% with multi-agent AI systems built on GPT-4 and Claude
+  - Reduced manual review effort on multi-hundred-page RFPs by about 60% with RAG pipelines, prompt engineering and document chunking
+  - Improved operational efficiency by 15% through Power BI and MS Dynamics dashboards
+headline:
+  value: '~60%'
+  label: less manual RFP review with RAG pipelines
+initiatives:
+  - Multi-agent opportunity tracking and fit scoring
+  - RAG pipeline for RFP summaries, criteria extraction and response outlines
+skills:
+  - Multi-agent LLM systems
+  - Retrieval-augmented generation
+  - Prompt engineering
+  - Python
+  - Power BI
+  - MS Dynamics
+  - Client leadership
+focus:
+  - analytics
+  - ai
+  - bi
+  - market-research
+  - automation
+  - leadership
+status: published
+sample: false

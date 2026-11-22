@@ -1,72 +1,47 @@
 import Link from 'next/link';
-import { Constellation } from '@/components/home/Constellation';
 import { Hero } from '@/components/home/Hero';
 import { IdentityWords, type IdentityWord } from '@/components/home/IdentityWords';
 import { IntentChooser } from '@/components/home/IntentChooser';
-import { LifeSpreads, type Spread } from '@/components/home/LifeSpreads';
 import { NowSnapshot } from '@/components/home/NowSnapshot';
 import { TwoWorlds } from '@/components/home/TwoWorlds';
-import { ProjectRow } from '@/components/lab/ProjectRow';
+import { JourneyLanes } from '@/components/journey/JourneyLanes';
+import { ProjectRow } from '@/components/projects/ProjectRow';
 import { Contours } from '@/components/ui/Contours';
 import { JsonLd } from '@/components/ui/JsonLd';
-import {
-  getDestinations,
-  getEducation,
-  getExperience,
-  getNow,
-  getProjects,
-  getRecipes,
-  getSettings,
-  getSkills,
-  getTrails,
-} from '@/lib/content';
-import { sortKey } from '@/lib/dates';
-import { formatLatLng } from '@/lib/geo';
-import { connections, interests, intents } from '@/lib/identity';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { AiPath } from '@/components/work/AiPath';
+import { aiPath } from '@/lib/ai-path';
+import { getEducation, getExperience, getNow, getProjects, getSettings, getSkills } from '@/lib/content';
+import { yearOf } from '@/lib/dates';
+import { interests, intents } from '@/lib/identity';
+import { laneSpans, shortOrganization, shortRole } from '@/lib/journey';
 import { personJsonLd } from '@/lib/seo';
 
 export default async function HomePage() {
-  const [settings, experience, education, skills, projects, destinations, trails, recipes, now] = await Promise.all([
+  const [settings, experience, education, skills, projects, now] = await Promise.all([
     getSettings(),
     getExperience(),
     getEducation(),
     getSkills(),
     getProjects(),
-    getDestinations(),
-    getTrails(),
-    getRecipes(),
     getNow(),
   ]);
 
-  const homes = destinations
-    .filter((d) => d.kind === 'home' && !d.sample)
-    .sort((a, b) => (a.from ? sortKey(a.from) : 99999999) - (b.from ? sortKey(b.from) : 99999999));
-  const stops = homes.map((d) => ({ label: d.place, coordinate: formatLatLng({ lat: d.latitude!, lng: d.longitude! }) }));
   const current = experience.find((e) => !e.end && !e.sample);
   const capabilityCount = skills.reduce((n, d) => n + d.skills.length, 0);
-  const countriesLived = new Set(homes.map((h) => h.country)).size;
+  const masters = education.filter((e) => /^(Executive )?Master/.test(e.degree)).length;
+  const personal = interests.filter((i) => i.world === 'personal');
 
   const words: IdentityWord[] = [
-    { word: 'Analyst.', gloss: current ? `${current.role}, reading markets for government technology.` : 'Reading markets and data.', world: 'professional', href: '/work' },
-    { word: 'Builder.', gloss: 'RespondQik and the other experiments in the Innovation Lab.', world: 'professional', href: '/lab' },
-    { word: 'Thinker.', gloss: 'Ideas worked out in public, in The Curious Mind.', world: 'both', href: '/journal' },
-    { word: 'Explorer.', gloss: 'Trails, cities and unfamiliar places.', world: 'person', href: '/life/travel' },
-    { word: 'Creator.', gloss: 'Songs, recipes and things made from scratch.', world: 'person', href: '/life' },
+    { word: 'Analyst.', gloss: 'SQL, Python and Power BI, turning raw data into decisions people act on.', world: 'professional', href: '/work' },
+    { word: 'Builder.', gloss: 'RAG pipelines, multi-agent systems, and products of my own: RespondQik, ProcureIQ and Snout&About.', world: 'professional', href: '/projects' },
+    { word: 'Leader.', gloss: 'Steps up when the work needs an owner, from client demos to pursuits worth $40M+.', world: 'professional', href: '/work#lead' },
+    { word: 'Explorer.', gloss: 'Trails, cities, cultures and unfamiliar places.', world: 'person', href: '/hobbies#travel' },
+    { word: 'Creator.', gloss: 'Songs, recipes and things made from scratch.', world: 'person', href: '/hobbies' },
     { word: 'Human.', gloss: '', world: 'both' },
   ];
 
   const featured = projects.filter((p) => p.featured).slice(0, 4);
-  const lead = destinations.find((d) => d.kind === 'journey' && d.favorite) ?? destinations.find((d) => d.kind === 'journey');
-  const trail = trails.find((t) => !t.goal);
-  const recipe = recipes.find((r) => r.signature) ?? recipes[0];
-
-  const leadSpread: Spread | undefined = lead
-    ? { href: `/life/travel/${lead.slug}`, kicker: 'Travel', title: lead.headline || lead.place, dek: lead.dek, image: lead.cover, seed: lead.slug, sample: lead.sample }
-    : undefined;
-  const supporting: Spread[] = [
-    trail ? { href: `/life/hiking/${trail.slug}`, kicker: 'Hiking', title: trail.name, image: trail.cover, seed: trail.slug, sample: trail.sample } : null,
-    recipe ? { href: `/life/cooking/${recipe.slug}`, kicker: 'Cooking', title: recipe.title, image: recipe.photo, seed: recipe.slug, sample: recipe.sample } : null,
-  ].filter(Boolean) as Spread[];
 
   return (
     <>
@@ -74,7 +49,7 @@ export default async function HomePage() {
         data={personJsonLd({
           name: settings.name,
           description: settings.roleLine,
-          jobTitle: current?.role,
+          jobTitle: current ? shortRole(current.role) : undefined,
           worksFor: current?.organization,
           alumniOf: education.filter((e) => !e.sample).map((e) => e.institution),
           sameAs: [settings.linkedin, settings.github, ...settings.socials.map((s) => s.url)].filter(Boolean) as string[],
@@ -89,67 +64,66 @@ export default async function HomePage() {
         statement={settings.statement}
         portrait={settings.portrait}
         portraitAlt={settings.portraitAlt}
-        stops={stops}
-        location={settings.location}
+        caption={current ? { left: `${shortRole(current.role)}, ${shortOrganization(current.organization)}`, right: `since ${yearOf(current.start)}` } : null}
+        journey={<JourneyLanes spans={laneSpans(education, experience)} now={new Date()} compact />}
       />
-
-      <IdentityWords words={words} narrative={settings.narrative} />
-
-      <TwoWorlds
-        professional={{
-          title: 'The Professional',
-          items: ['Market research and intelligence', 'Data analytics and business intelligence', 'AI, machine learning and LLMs', 'Business and technology strategy'],
-          stats: [
-            { value: String(education.length), label: 'Degrees' },
-            { value: String(projects.length), label: 'Projects' },
-            { value: String(capabilityCount), label: 'Capabilities' },
-          ],
-          href: '/work',
-          cta: 'Enter the professional world',
-        }}
-        person={{
-          title: 'The Person',
-          items: interests.filter((i) => i.world === 'personal').slice(0, 6).map((i) => i.label),
-          stats: [
-            { value: String(homes.length), label: 'Places called home' },
-            { value: String(countriesLived), label: 'Countries lived in' },
-          ],
-          href: '/life',
-          cta: 'Meet the person',
-        }}
-        contours={<Contours seed="two-worlds" className="h-full w-full" levels={22} width={900} height={520} peak={{ x: 0.75, y: 0.4, strength: 0.45 }} />}
-      />
-
-      <Constellation interests={interests} connections={connections} />
 
       {featured.length ? (
         <section aria-labelledby="work-title" className="section border-t border-line">
           <div className="wrap">
             <div className="grid-12 mb-6 gap-y-4">
               <h2 id="work-title" className="h2 col-span-12 md:col-span-8">
-                Selected work
+                Selected projects
               </h2>
               <p className="meta col-span-12 self-end text-[0.9375rem] md:col-span-4 md:text-right">
-                <Link href="/lab" className="link">
-                  Every project in the Innovation Lab
+                <Link href="/projects" className="link">
+                  All {projects.length} projects
                 </Link>
               </p>
             </div>
             <ul className="border-t border-line">
               {featured.map((p) => (
-                <ProjectRow
-                  key={p.slug}
-                  project={{ ...p, hasCaseStudy: Boolean(p.overview) }}
-                />
+                <ProjectRow key={p.slug} project={p} />
               ))}
             </ul>
           </div>
         </section>
       ) : null}
 
-      {settings.sections.travel || settings.sections.hiking || settings.sections.cooking ? (
-        <LifeSpreads lead={leadSpread} supporting={supporting} />
-      ) : null}
+      <section aria-labelledby="ai-title" className="section border-t border-line">
+        <div className="wrap">
+          <SectionHeading
+            id="ai-title"
+            title="How the AI work grew"
+            note="From a Naive Bayes classifier to language models in production, one step at a time."
+          />
+          <AiPath steps={aiPath} />
+        </div>
+      </section>
+
+      <IdentityWords words={words} narrative={settings.narrative} />
+
+      <TwoWorlds
+        professional={{
+          title: 'The Professional',
+          items: ['SQL, Python and Power BI', 'Machine learning and forecasting', 'LLMs, RAG and multi-agent systems', 'Leading pursuits, clients and demos'],
+          stats: [
+            { value: String(masters), label: "Master's degrees" },
+            { value: String(projects.length), label: 'Projects' },
+            { value: String(capabilityCount), label: 'Skills mapped' },
+          ],
+          href: '/work',
+          cta: 'See the expertise',
+        }}
+        person={{
+          title: 'The Person',
+          items: personal.slice(0, 6).map((i) => i.label),
+          stats: [{ value: String(personal.length), label: 'Interests' }],
+          href: '/hobbies',
+          cta: 'Meet the person',
+        }}
+        contours={<Contours seed="two-worlds" className="h-full w-full" levels={22} width={900} height={520} peak={{ x: 0.75, y: 0.4, strength: 0.45 }} />}
+      />
 
       {now ? (
         <NowSnapshot
@@ -159,8 +133,7 @@ export default async function HomePage() {
           groups={[
             { label: 'Building', items: now.building },
             { label: 'Learning', items: now.learning },
-            { label: 'Reading', items: now.reading },
-            { label: 'Listening to', items: now.listening },
+            { label: 'Interested in', items: now.professionalInterests },
           ]}
         />
       ) : null}

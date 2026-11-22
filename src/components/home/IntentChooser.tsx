@@ -21,7 +21,7 @@ export function IntentChooser({ intents }: { intents: Intent[] }) {
       <div className="wrap grid-12 gap-y-10">
         <div className="col-span-12 lg:col-span-4">
           <h2 id="intent-title" className="h2">
-            I&rsquo;m here <span className="person">to&hellip;</span>
+            I&rsquo;m here to&hellip;
           </h2>
           <p className="body-copy mt-6 text-muted">
             Pick what brought you here. The site will suggest the next stop at the end of each page.
@@ -52,7 +52,7 @@ export function IntentChooser({ intents }: { intents: Intent[] }) {
                 }}
                 className="group flex w-full items-baseline justify-between gap-6 py-5 text-left"
               >
-                <span className="font-serif text-[clamp(1.5rem,3vw,2.5rem)] font-light leading-tight transition-colors group-hover:text-gold group-aria-pressed:text-gold">
+                <span className="text-[clamp(1.375rem,2.6vw,2.125rem)] font-semibold leading-tight tracking-[-0.03em] [font-stretch:108%] transition-colors group-hover:text-blue group-aria-pressed:text-blue">
                   {intent.label}
                 </span>
                 <span className="meta shrink-0 transition-opacity group-hover:opacity-100 sm:opacity-0">

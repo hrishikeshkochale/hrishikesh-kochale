@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { formatPartialDate } from '@/lib/dates';
-import { lifeNav, primaryNav } from '@/lib/nav';
+import type { NavItem } from '@/lib/nav';
 
 type Props = {
   name: string;
+  nav: NavItem[];
   email?: string | null;
   linkedin?: string | null;
   github?: string | null;
@@ -11,7 +12,7 @@ type Props = {
   nowUpdated?: string | null;
 };
 
-export function SiteFooter({ name, email, linkedin, github, socials = [], nowUpdated }: Props) {
+export function SiteFooter({ name, nav, email, linkedin, github, socials = [], nowUpdated }: Props) {
   const elsewhere = [
     linkedin ? { label: 'LinkedIn', url: linkedin } : null,
     github ? { label: 'GitHub', url: github } : null,
@@ -38,11 +39,11 @@ export function SiteFooter({ name, email, linkedin, github, socials = [], nowUpd
             </div>
           </div>
 
-          <nav aria-label="Footer" className="col-span-6 sm:col-span-4 lg:col-span-2">
+          <nav aria-label="Footer" className="col-span-6 sm:col-span-4 lg:col-span-2 lg:col-start-8">
             <p className="label mb-4">Explore</p>
             <ul className="space-y-2 text-[0.9375rem]">
-              {primaryNav
-                .filter((i) => i.href !== '/' && i.href !== '/life')
+              {nav
+                .filter((i) => i.href !== '/')
                 .map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="link-quiet">
@@ -51,27 +52,14 @@ export function SiteFooter({ name, email, linkedin, github, socials = [], nowUpd
                   </li>
                 ))}
               <li>
-                <Link href="/life-in-data" className="link-quiet">
-                  A Life in Data
+                <Link href="/now" className="link-quiet">
+                  Now
                 </Link>
               </li>
             </ul>
           </nav>
 
-          <nav aria-label="Life" className="col-span-6 sm:col-span-4 lg:col-span-2">
-            <p className="label mb-4">Life</p>
-            <ul className="space-y-2 text-[0.9375rem]">
-              {lifeNav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="link-quiet">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="col-span-12 sm:col-span-4 lg:col-span-2">
+          <div className="col-span-6 sm:col-span-4 lg:col-span-2">
             <p className="label mb-4">Elsewhere</p>
             <ul className="space-y-2 text-[0.9375rem]">
               {elsewhere.map((item) => (
@@ -110,7 +98,7 @@ export function SiteFooter({ name, email, linkedin, github, socials = [], nowUpd
             ) : null}
           </p>
           <p>
-            Set in Newsreader, Archivo and IBM Plex Mono. Press <kbd className="mono">/</kbd> to search.
+            Set in Archivo, Newsreader and IBM Plex Mono. Press <kbd className="mono">/</kbd> to search.
           </p>
         </div>
       </div>

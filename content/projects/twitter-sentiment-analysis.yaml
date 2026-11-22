@@ -1,0 +1,54 @@
+title: Twitter Sentiment Analysis
+tagline: NLP classification of airline customer feedback, led as a graduate project at the University of Illinois.
+year: '2022'
+stage: completed
+categories:
+  - ml
+  - analytics
+  - research
+context: academic
+featured: false
+order: 5
+role: Project lead
+overview: >-
+  A sentiment analysis of United Airlines customer feedback on Twitter. The
+  team engineered text features, trained a Naive Bayes classifier and turned
+  the results into word clouds and bar charts that pointed to specific
+  service problems.
+problem: ''
+whyItMatters: ''
+solution: ''
+audience: ''
+architecture: ''
+methodology: >-
+  Text cleaning and tokenization, feature engineering on the tweet text, and
+  a Naive Bayes classifier for positive, neutral and negative sentiment.
+  Findings were visualized with word clouds and bar charts for a
+  non-technical audience.
+stack:
+  - Python
+  - NLP
+  - Naive Bayes
+  - Word clouds
+pipeline:
+  - Collect customer tweets
+  - Clean and tokenize
+  - Engineer text features
+  - Classify with Naive Bayes
+  - Visualize the themes
+metrics:
+  - value: 96%
+    label: sentiment classification accuracy
+    note: ''
+  - value: 20%
+    label: decrease in negative sentiment after the service improvements it informed
+    note: ''
+gallery: []
+challenges: ''
+lessons: ''
+results: >-
+  96% classification accuracy. The findings informed service improvements
+  that drove a 20% decrease in negative sentiment.
+roadmap: []
+status: published
+sample: false

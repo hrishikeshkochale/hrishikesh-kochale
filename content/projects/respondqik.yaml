@@ -1,11 +1,11 @@
 title: RespondQik
-tagline: An AI-powered platform for managing proposal pursuits from solicitation to submission.
+tagline: An AI-powered platform that runs a proposal pursuit from solicitation upload to submission-ready export.
 year: '2026'
 stage: building
 categories:
   - ai
   - automation
-  - strategy
+  - product
 context: entrepreneurial
 featured: true
 order: 1
@@ -15,27 +15,49 @@ overview: >-
   uploads a solicitation, and the platform extracts requirements and risks,
   scores the bid, runs Gate 1 and Gate 2 reviews, generates a proposal
   outline, and then evaluates, fixes, formats and exports the proposal.
-problem: ''
-whyItMatters: ''
+problem: >-
+  Proposal work lives in scattered documents, spreadsheets and slide decks.
+  Requirements hide in hundreds of pages, bid decisions get made late, and
+  every review deck is rebuilt by hand.
+whyItMatters: >-
+  The earlier a team knows what a solicitation demands and how well it fits,
+  the better its bid decisions and the more time it has to write. Extraction,
+  scoring and formatting are exactly the parts a language model can take on.
 solution: >-
-  A single pursuit workflow with AI assistance at each stage: solicitation
-  intake, requirement and risk extraction, bid scoring, structured gate
-  reviews with exportable review decks, outline generation, and proposal
-  evaluation and formatting.
+  One pursuit workflow with AI assistance at every stage: solicitation intake,
+  requirement and risk extraction, bid scoring, structured gate reviews with
+  exportable review decks, outline generation, and proposal evaluation and
+  formatting.
 audience: >-
   Firms that compete for contracts through formal proposals. RespondQik is
-  designed to be sold to multiple firms, so every output is brand neutral and
-  can be personalized per firm.
+  built to be sold to many firms, so every output is brand neutral and can be
+  personalized per firm.
 architecture: >-
   A modular application with per-firm settings, feature flags for each
   workspace area, and plan tiers (Basic, Professional and Enterprise) that
-  control which modules each firm can use.
+  control which modules each firm can use. Language models handle
+  extraction, scoring and drafting; deterministic templates handle the
+  exported decks and documents.
 stack:
   - Base44
-  - Large language models
+  - LLM APIs
+  - Prompt engineering
+  - Feature flags
+  - Plan tiers
+pipeline:
+  - Upload the solicitation
+  - Extract requirements and risks
+  - Score the bid
+  - Gate 1 and Gate 2 reviews
+  - Generate the outline
+  - Evaluate, fix and export
+metrics: []
 methodology: ''
 gallery: []
-challenges: ''
+challenges: >-
+  Keeping AI output consistent enough to drop straight into a leadership
+  review deck, and keeping every export brand neutral so the same product
+  works for any firm.
 lessons: ''
 results: ''
 roadmap:

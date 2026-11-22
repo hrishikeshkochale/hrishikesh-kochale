@@ -26,7 +26,7 @@ src/app/                 Routes (App Router)
 src/components/          UI, grouped by world: layout, home, work, lab, life, journal, data, ai, contact
 src/lib/content/         Typed content loaders built on the Keystatic reader
 src/lib/ai/              Retrieval index, prompt building, rate limiting
-src/lib/                 Pure utilities (geo, gpx, recipes, stats, seo)
+src/lib/                 Pure utilities (journey, ai-path, dates, evidence, seo)
 keystatic.config.ts      CMS schema (single source of truth for content models)
 tests/                   Vitest unit tests and Playwright end-to-end tests
 ```
@@ -64,7 +64,7 @@ Defined in `keystatic.config.ts`. Every collection entry carries `status` (`publ
 
 ## Derived statistics
 
-All numbers on Travel, Hiking, Sports and Life in Data are computed in `src/lib/stats.ts` from published entries. When sample entries contribute to a number, the display is marked "Includes sample entries". Turning off sample content removes them everywhere at once.
+Results on the Journey and Expertise pages come straight from each role's headline result and each project's key figures; nothing is computed from sample data.
 
 ## AI assistant (Ask Me Anything)
 

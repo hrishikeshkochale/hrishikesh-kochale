@@ -1,0 +1,37 @@
+role: Business Analyst
+organization: Sandvik Coromant
+organizationNote: Global manufacturer of metal cutting tools
+location: ''
+start: 2021-06
+end: 2022-07
+chapter: From the shop floor to the model
+summary: >-
+  Turned production requirements into automated resource allocation models,
+  and built Alteryx and SQL workflows for problems across departments.
+story: >-
+  An engineering degree taught me how a production line works. This role
+  taught me how to model it, and how to get a room of stakeholders to agree
+  on what the model should optimize.
+responsibilities:
+  - Gather requirements from cross-functional production stakeholders
+  - Build automated resource allocation models
+  - Coordinate delivery through Jira and Agile ceremonies, prioritizing scope by business value and technical feasibility
+achievements:
+  - Increased production efficiency by 30% and lowered operating costs by 20% with automated resource allocation models
+  - Raised process efficiency by 15% with custom Alteryx macros and SQL workflows
+headline:
+  value: 30%
+  label: higher production efficiency from automated allocation models
+initiatives: []
+skills:
+  - Alteryx
+  - SQL
+  - Requirements gathering
+  - Jira
+  - Agile delivery
+focus:
+  - analytics
+  - automation
+  - leadership
+status: published
+sample: false

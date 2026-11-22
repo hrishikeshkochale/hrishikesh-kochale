@@ -6,63 +6,51 @@ import { NextStep } from '@/components/layout/NextStep';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { Toaster } from '@/components/layout/Toaster';
-import { getArticles, getAssistant, getDestinations, getNow, getProjects, getRecipes, getSettings, getTrails } from '@/lib/content';
-import { sortKey } from '@/lib/dates';
-import { formatLatLng } from '@/lib/geo';
-import { pagePaletteItems, type PaletteItem } from '@/lib/nav';
+import { getArticles, getAssistant, getEducation, getNow, getProjects, getSettings } from '@/lib/content';
+import { sortKey, yearOf } from '@/lib/dates';
+import { shortDegree } from '@/lib/journey';
+import { pagePaletteItems, primaryNav, visibleNav, type PaletteItem } from '@/lib/nav';
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, projects, articles, recipes, trails, destinations, now, assistant] = await Promise.all([
+  const [settings, projects, articles, education, now, assistant] = await Promise.all([
     getSettings(),
     getProjects(),
     getArticles(),
-    getRecipes(),
-    getTrails(),
-    getDestinations(),
+    getEducation(),
     getNow(),
     getAssistant(),
   ]);
 
   const sections = settings.sections;
+  const assistantOn = sections.assistant && assistant?.enabled;
   const palette: PaletteItem[] = [
     ...pagePaletteItems.filter((p) => {
-      if (p.href === '/life/music') return sections.music;
-      if (p.href === '/life/travel') return sections.travel;
-      if (p.href === '/life/hiking') return sections.hiking;
-      if (p.href === '/life/cooking') return sections.cooking;
-      if (p.href === '/life/sports') return sections.sports;
       if (p.href === '/journal') return sections.journal;
-      if (p.href === '/life-in-data') return sections.lifeInData;
-      if (p.action === 'ask') return sections.assistant && assistant?.enabled;
+      if (p.action === 'ask') return assistantOn;
       return true;
     }),
-    ...projects.map((p) => ({ id: `pr-${p.slug}`, label: p.title, group: 'Projects' as const, href: `/lab/${p.slug}`, keywords: `${p.tagline} ${p.categories.join(' ')}` })),
+    ...projects.map((p) => ({ id: `pr-${p.slug}`, label: p.title, group: 'Projects' as const, href: `/projects/${p.slug}`, keywords: `${p.tagline} ${p.categories.join(' ')} ${p.stack.join(' ')}` })),
     ...(sections.journal ? articles.map((a) => ({ id: `ar-${a.slug}`, label: a.title, group: 'Journal' as const, href: `/journal/${a.slug}`, keywords: `${a.category} ${a.tags.join(' ')}` })) : []),
-    ...(sections.cooking ? recipes.map((r) => ({ id: `re-${r.slug}`, label: r.title, group: 'Life' as const, href: `/life/cooking/${r.slug}`, hint: 'Recipe', keywords: `recipe ${r.cuisine} ${r.kind}` })) : []),
-    ...(sections.hiking ? trails.map((t) => ({ id: `tr-${t.slug}`, label: t.name, group: 'Life' as const, href: `/life/hiking/${t.slug}`, hint: 'Trail', keywords: `hike trail ${t.park}` })) : []),
-    ...(sections.travel
-      ? destinations.filter((d) => d.kind !== 'wishlist').map((d) => ({ id: `de-${d.slug}`, label: d.place, group: 'Life' as const, href: `/life/travel/${d.slug}`, hint: 'Travel', keywords: `travel ${d.country}` }))
-      : []),
   ];
 
-  const stops = destinations
-    .filter((d) => d.kind === 'home' && !d.sample && d.latitude != null && d.longitude != null)
-    .sort((a, b) => (a.from ? sortKey(a.from) : 99999999) - (b.from ? sortKey(b.from) : 99999999))
-    .map((d) => ({ label: d.place, coordinate: formatLatLng({ lat: d.latitude!, lng: d.longitude! }) }));
-
-  const assistantOn = sections.assistant && assistant?.enabled;
+  // The intro tells the journey as degrees earned, oldest first.
+  const milestones = [...education]
+    .filter((e) => !e.sample && e.end)
+    .sort((a, b) => sortKey(a.end) - sortKey(b.end))
+    .map((e) => ({ label: shortDegree(e.degree), coordinate: String(yearOf(e.end) ?? '') }));
 
   return (
     <>
-      <SiteHeader name={settings.name} />
-      <div className="intro-curtain fixed inset-0 z-[89] bg-[#0B0D10]" aria-hidden="true" />
-      <Intro name={settings.name} stops={stops} />
+      <SiteHeader name={settings.name} nav={visibleNav(primaryNav, sections)} />
+      <div className="intro-curtain fixed inset-0 z-[89] bg-[#0A1324]" aria-hidden="true" />
+      <Intro name={settings.name} stops={milestones} />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>
       <NextStep />
       <SiteFooter
         name={settings.name}
+        nav={visibleNav(primaryNav, sections)}
         email={settings.email}
         linkedin={settings.linkedin}
         github={settings.github}

@@ -16,7 +16,7 @@ export function NowSnapshot({ updatedOn, groups, reflection, reflectionDate }: P
       <div className="wrap grid-12 gap-y-12">
         <div className="col-span-12 lg:col-span-4">
           <h2 id="now-title" className="h2">
-            Right <span className="person">now</span>
+            Right now
           </h2>
           <p className="meta mt-5 text-[0.9375rem]">
             Updated <time dateTime={updatedOn}>{formatPartialDate(updatedOn, 'long')}</time>.{' '}
@@ -31,7 +31,7 @@ export function NowSnapshot({ updatedOn, groups, reflection, reflectionDate }: P
               <div key={g.label} className="border-t border-line pt-4">
                 <dt className="label">{g.label}</dt>
                 <dd className="mt-3">
-                  <ul className="space-y-2 font-serif text-[1.25rem] leading-snug">
+                  <ul className="space-y-2 text-[1.0625rem] leading-snug">
                     {g.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}

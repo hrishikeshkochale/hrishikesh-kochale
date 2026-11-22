@@ -7,21 +7,19 @@ Open `/keystatic` (locally at http://localhost:3000/keystatic). Every change is 
 | Setting | Where | Effect |
 | --- | --- | --- |
 | Show sample content | Site settings | Hides every entry marked "Sample entry" across the site, the dashboards and the statistics |
-| Visible sections | Site settings | Turns Music, Travel, Hiking, Cooking, Sports, Journal, A Life in Data or the assistant on and off. A hidden section returns a 404 and leaves the navigation and sitemap |
+| Visible sections | Site settings | Turns the Journal or the assistant on and off. A hidden section returns a 404 and leaves the navigation and sitemap |
 | Status: Draft | Any entry | Drafts show in development with a badge and never appear in production |
 | Sample entry | Any entry | Marks an entry as illustrative. Untick it once the entry is real |
 
-## First pass checklist
+## Keeping it current
 
-1. **Site settings:** upload a portrait (4:5 works best) and add its description, the résumé PDF and its date, public email, LinkedIn, GitHub and an optional scheduling link.
-2. **Experience:** confirm the start year at CITI and add real highlights to each role. Only add achievements that can be verified.
-3. **Projects:** write the case study sections for ProcureIQ, the MLB project, the GenAI proposal automation project and the others. Empty sections are hidden, and a project without an overview shows "Case study in preparation".
-4. **Destinations:** add real trips with coordinates (right-click a place in Google Maps to copy them). Use the country name exactly as it appears on world maps, for example "United States of America".
-5. **Trails:** upload GPX files where possible. Distance, elevation gain, high point, the profile and the route outline are calculated automatically.
-6. **Music:** upload recordings (MP3 or M4A) you have the rights to share, and paste Spotify, Apple Music or YouTube playlist links.
-7. **Now page:** update it whenever something changes; the date shows on the page and in the footer.
-8. **Assistant:** add any extra facts you are happy for the assistant to share under Ask Me Anything, Additional approved facts.
-9. Turn off **Show sample content**.
+1. **Experience:** each role has a summary, verifiable achievements, skills, and one *Headline result* (a figure and what it measures) that appears on the Journey and Expertise pages.
+2. **Education:** GPA, coursework and research appear on the Journey and Expertise pages.
+3. **Projects:** add *How it works, step by step* to draw the pipeline, and *Key figures* (use the qualifier "target" for anything not yet measured). The ProcureIQ case study still needs writing.
+4. **Hobbies:** one entry per hobby with an anchor such as `music`, which links from the interest constellation.
+5. **Now page:** update it whenever something changes; the date shows on the page and in the footer.
+6. **Journal:** once the first article is published, turn Journal on under Site settings, Visible sections.
+7. **Location:** the site deliberately shows no location. Leave the location fields on roles and degrees empty unless that changes.
 
 ## Writing journal articles
 
@@ -39,4 +37,4 @@ The assistant only reads published, non-sample entries plus the approved facts. 
 
 ## Privacy
 
-Use city or region names, never street addresses. Do not publish confidential employer information, client names or internal figures. Photos with location metadata reveal where they were taken; strip it before uploading if that matters.
+The site shows no location today; if that changes, use city or region names, never street addresses. Do not publish confidential employer information, client names or internal figures. Photos with location metadata reveal where they were taken; strip it before uploading if that matters.

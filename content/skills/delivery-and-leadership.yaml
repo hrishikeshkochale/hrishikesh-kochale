@@ -1,0 +1,19 @@
+domain: Delivery and leadership
+order: 6
+description: >-
+  An analyst who will also own the outcome: turning requirements into
+  delivered work, and leading the client conversation when it counts.
+skills:
+  - name: Requirements and user stories
+    context: Acceptance criteria for engineering and QA
+  - name: User acceptance testing
+    context: Partnering with engineering on UAT
+  - name: Jira and Confluence
+    context: Backlogs, sprints and documentation
+  - name: Agile and Scrum
+    context: Ceremonies and scope prioritization
+  - name: Lean Six Sigma
+    context: Process improvement
+  - name: Client leadership
+    context: Communications, demos and retention on $40M+ in pursuits
+status: published

@@ -2,7 +2,7 @@
 
 The personal website of Hrishikesh Kochale: one person seen through two exposures, the Professional and the Person.
 
-Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Keystatic and d3.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion and Keystatic.
 
 ## Quick start
 
@@ -21,20 +21,15 @@ Node 20.9 or newer is required.
 
 | Brief section | Route | Main files |
 | --- | --- | --- |
-| Homepage: intro, hero, identity words, two worlds, constellation, selected work, Now, "I'm here to" | `/` | `src/app/(site)/page.tsx`, `src/components/home/*` |
-| About: story, chapters, interactive timeline, values, scrapbook | `/about` | `src/app/(site)/about/page.tsx`, `src/components/data/LifeTimeline.tsx` |
-| Professional world: career timeline, academic journey, capability map, achievements | `/work` | `src/app/(site)/work/page.tsx`, `src/components/work/*` |
-| Résumé: interactive, print-friendly, PDF download | `/work/resume` | `src/app/(site)/work/resume/page.tsx` |
-| Innovation Lab: filters, Currently Building, case studies, live demo embeds | `/lab`, `/lab/[slug]` | `src/components/lab/*` |
-| Life hub | `/life` | `src/app/(site)/life/page.tsx` |
-| Sound Room: vinyl player, waveform, playlists | `/life/music` | `src/components/life/VinylPlayer.tsx` |
-| Travel: world map, derived statistics, stories | `/life/travel`, `/life/travel/[slug]` | `src/components/life/WorldMap.tsx`, `src/lib/world.ts` |
-| Hiking: GPX parsing, elevation profiles, route outlines, unit toggle | `/life/hiking`, `/life/hiking/[slug]` | `src/lib/gpx.ts`, `src/components/life/ElevationProfile.tsx` |
-| Cooking: serving scaler, checklists | `/life/cooking`, `/life/cooking/[slug]` | `src/components/life/RecipeView.tsx` |
-| Sports: prediction ledger, accuracy, Brier score, calibration | `/life/sports` | `src/components/life/PredictionLedger.tsx` |
-| Journal: search, categories, reading progress, related, share, code and charts | `/journal`, `/journal/[slug]` | `src/components/journal/*` |
+| Homepage: intro, hero with portrait and journey strip, selected projects, AI path, identity words, two worlds, Now | `/` | `src/app/(site)/page.tsx`, `src/components/home/*` |
+| About: story chapters, how I work | `/about` | `src/app/(site)/about/page.tsx` |
+| Journey: education and career timeline with GPAs and results | `/journey` | `src/components/journey/*`, `src/lib/journey.ts` |
+| Expertise: results, AI path, capability map, leadership, degrees | `/work` | `src/app/(site)/work/page.tsx`, `src/components/work/*`, `src/lib/ai-path.ts` |
+| Résumé: interactive, print-friendly, save as PDF | `/work/resume` | `src/app/(site)/work/resume/page.tsx` |
+| Projects: products, models, case studies with pipelines and figures | `/projects`, `/projects/[slug]` | `src/components/projects/*` |
+| Hobbies: one page, plus the interest constellation | `/hobbies` | `src/app/(site)/hobbies/page.tsx`, `content/hobbies.yaml` |
+| Journal (hidden until the first article) | `/journal`, `/journal/[slug]` | `src/components/journal/*` |
 | Now page with last-updated date | `/now` | `src/app/(site)/now/page.tsx` |
-| A Life in Data | `/life-in-data` | `src/app/(site)/life-in-data/page.tsx`, `src/lib/stats.ts` |
 | Ask Me Anything (AI digital twin) | panel on every page, `/api/ask` | `src/components/ai/AskPanel.tsx`, `src/lib/ai/*` |
 | Contact with pathways, validation, spam protection | `/contact`, `/api/contact` | `src/components/contact/ContactForm.tsx` |
 | Command palette (`Ctrl K`, `⌘K` or `/`) | everywhere | `src/components/layout/CommandPalette.tsx` |
@@ -46,9 +41,9 @@ Planning documents (creative direction, sitemap, user journeys, design system, a
 
 All content lives in `content/` as YAML and Markdoc files and is edited through Keystatic at `/keystatic`. No database is needed. See [docs/06-content-guide.md](docs/06-content-guide.md).
 
-**Real and sample content.** Facts about Hrishikesh (education, roles, skills, project names, places lived, current focus) are real. Trips, trails, recipes, music, sports predictions and journal articles are **samples**, marked with a visible "Sample" badge. One switch, *Site settings, Show sample content*, hides every sample at once. Statistics that include samples say so. The AI assistant never uses sample content.
+**All content is real.** Roles, results, degrees and GPAs come from Hrishikesh's résumés; Snout&About comes from its proof-of-concept document. There is no sample content, and location is intentionally not shown anywhere. The sample mechanism still exists (*Site settings, Show sample content*) for drafting new sections.
 
-**Fill these in first:** portrait, résumé PDF, public email, LinkedIn and GitHub URLs (all in Site settings), then the case studies in Projects.
+**Still to fill in:** the ProcureIQ case study, project screenshots, and the first journal article (then turn Journal on in Site settings).
 
 ## Environment variables
 
@@ -88,4 +83,4 @@ Testing and QA notes, including accessibility and performance checks, are in [do
 
 ## Credits
 
-Typefaces: Newsreader (Production Type), Archivo (Omnibus-Type) and IBM Plex Mono (IBM), all under the SIL Open Font License, self-hosted from `src/fonts`. World map data: Natural Earth via `world-atlas`.
+Typefaces: Archivo (Omnibus-Type), Newsreader (Production Type) and IBM Plex Mono (IBM), all under the SIL Open Font License, self-hosted from `src/fonts`. World map data: Natural Earth via `world-atlas`.

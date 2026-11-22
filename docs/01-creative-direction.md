@@ -6,12 +6,12 @@ The site is built on a single image: a double exposure. Hrishikesh is one person
 
 | Dimension | The Professional | The Person |
 | --- | --- | --- |
-| Type voice | Newsreader roman, Archivo for detail | Newsreader italic |
+| Type voice | Archivo, wide and tight | Newsreader italic |
 | Accent | Muted Electric Blue `#7098FF` | Champagne Gold `#C6A87C` |
 | Texture | Fine measurement grid, data points | Topographic contour lines, waveforms |
 | Motion | Precise, linear, short | Slow drift, eased, breathing |
 
-The two accents never compete on the same element. Where the worlds meet (home, About, Life in Data, the AI assistant) both appear, and the meeting point is drawn as a single vertical line called the meridian.
+The two accents never compete on the same element. Where the worlds meet (home, About, the AI assistant) both appear, and the meeting point is drawn as a single vertical line called the meridian.
 
 ## The memorable element
 
@@ -20,7 +20,7 @@ The homepage "two worlds" panel. A full-bleed composition with the meridian line
 ## Visual language
 
 - Swiss editorial grid: 12 columns, content hangs left, metadata sits in a narrow margin column like marginalia.
-- Oversized Newsreader at light weight with high optical size for headlines; tight leading (0.9) at display sizes.
+- Archivo at 600 to 700, stretched to 116% with tight tracking, for headlines and figures; Newsreader for standfirsts and the personal voice.
 - Film grain: a fixed SVG noise layer at 5 to 7 percent opacity.
 - Procedural imagery instead of stock: contour fields (hiking), waveforms (music), grids (data). Real photography replaces these as it is uploaded through the CMS.
 - Corners: 2px maximum. Hairlines over shadows. No glass, no neon, no card grids.

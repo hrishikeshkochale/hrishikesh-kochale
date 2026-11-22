@@ -1,0 +1,30 @@
+role: Business Analyst Intern
+organization: Sandvik Coromant
+organizationNote: Global manufacturer of metal cutting tools
+location: ''
+start: 2020-05
+end: 2021-05
+chapter: The first dataset
+summary: >-
+  Led a data cleaning initiative and rebuilt Excel reporting workflows while
+  finishing the engineering degree.
+story: ''
+responsibilities:
+  - Clean and validate operational data used in reporting
+  - Rebuild recurring Excel reports with pivot tables and lookups
+achievements:
+  - Led a data cleaning initiative that reduced data-related errors by 20%
+  - Cut report generation time by 20% with pivot table and lookup workflows in Excel
+headline:
+  value: 20%
+  label: fewer data errors after a data cleaning initiative
+initiatives: []
+skills:
+  - Data cleaning
+  - Excel
+  - Reporting
+focus:
+  - analytics
+  - leadership
+status: published
+sample: false

@@ -9,17 +9,16 @@ import { safeStorage } from './events';
 const TITLES: Record<string, string> = {
   '/': 'Home',
   '/about': 'The story behind the name',
-  '/work': 'Ideas into Impact',
+  '/journey': 'The journey, from 2017 to today',
+  '/work': 'Expertise',
   '/work/resume': 'The résumé',
-  '/lab': 'The Innovation Lab',
-  '/life': 'Outside the Algorithm',
-  '/life/travel': 'The World Through My Eyes',
-  '/life/hiking': 'Beyond the Horizon',
-  '/life-in-data': 'A Life in Data',
-  '/journal': 'The Curious Mind',
-  '/now': "What I'm Up To Now",
+  '/projects': 'Projects',
+  '/hobbies': 'Hobbies',
+  '/journal': 'Journal',
+  '/now': "What I'm up to now",
   '/contact': 'Good things begin with a conversation',
   '/contact?topic=collaboration': 'Start a collaboration',
+  '/contact?topic=opportunity': 'Talk about a role or project',
 };
 
 /**
@@ -48,7 +47,7 @@ export function NextStep() {
         <p className="meta text-[0.9375rem]">
           You said you are here to {intent.label.charAt(0).toLowerCase() + intent.label.slice(1)}. Next on that path:
         </p>
-        <Link href={next} className="link font-serif text-[clamp(1.5rem,3vw,2.25rem)] font-light">
+        <Link href={next} className="link text-[clamp(1.5rem,3vw,2.25rem)] font-semibold tracking-[-0.03em] [font-stretch:108%]">
           {TITLES[next] ?? next}
         </Link>
       </div>
