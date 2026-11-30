@@ -1,32 +1,89 @@
 title: ProcureIQ
-tagline: AI-assisted procurement intelligence that finds, reads and ranks new opportunities.
+tagline: An AI-powered procurement evaluation and decision-support platform for government agencies, starting with SLED IT and technology procurements.
 year: ''
 stage: none
 categories:
   - ai
-  - research
+  - analytics
   - product
-context: none
+context: entrepreneurial
 featured: true
 order: 3
 role: ''
 overview: >-
-  ProcureIQ applies language models to procurement research: gathering new
-  opportunities, reading the documents behind them and ranking them by fit,
-  so a team spends its time on the bids it can win.
-problem: ''
-whyItMatters: ''
-solution: ''
-audience: ''
+  ProcureIQ automates and streamlines the evaluation of RFP responses. It
+  analyzes the solicitation, its amendments and every supplier proposal
+  against predefined evaluation criteria, then gives the evaluation committee
+  evidence-backed scores, comparisons and risks to review.
+
+
+  It is not meant to replace procurement officers or existing eProcurement
+  systems. It is an intelligent decision-support layer that makes
+  evaluations more efficient, consistent, objective, transparent and
+  accountable.
+problem: >-
+  Evaluating proposals is a manual, document-intensive process. Committees
+  read several long proposals against a solicitation, its amendments and a
+  scoring methodology, and every score has to be consistent and defensible.
+whyItMatters: >-
+  A procurement decision has to stand up to scrutiny. Scoring that is backed
+  by evidence, explained, reviewed by people and recorded in an audit trail
+  turns a manual process into an intelligent, evidence-driven, transparent
+  and defensible one.
+solution: >-
+  ProcureIQ reads the full procurement record, scores each proposal against
+  a standardized framework, and shows its working: every score links back to
+  the passage in the original proposal that supports it. The evaluation
+  committee reviews, modifies, approves and documents each assessment before
+  anything becomes a decision.
+capabilities:
+  - name: RFP intelligence
+    detail: Extracts mandatory requirements, evaluation criteria, scoring methodologies and contractual obligations.
+  - name: AI-powered evaluation
+    detail: Evaluates and scores supplier proposals against standardized evaluation frameworks.
+  - name: Compliance analysis
+    detail: Identifies missing requirements, compliance gaps and potential disqualification factors.
+  - name: Supplier comparison
+    detail: Compares vendors across technical capabilities, experience, pricing, implementation methodology and innovation.
+  - name: Risk intelligence
+    detail: Detects unsupported claims, inconsistencies, technical limitations and implementation risks.
+  - name: Innovation intelligence
+    detail: Identifies supplier differentiators, emerging technologies and value-added capabilities.
+  - name: Explainable AI
+    detail: Provides evidence-backed scoring with references to the original proposal documents.
+  - name: Human-in-the-loop evaluation
+    detail: Lets evaluation committees review, modify, approve and document AI-generated assessments.
+  - name: Reporting and auditability
+    detail: Generates comparative dashboards, supplier rankings, evaluation reports, decision rationales and audit trails.
+audience: >-
+  Government agencies and their evaluation committees, starting with state,
+  local and education (SLED) IT and technology procurements.
 architecture: ''
 stack: []
-pipeline: []
+pipeline:
+  - Ingest the solicitation and amendments
+  - Extract requirements and criteria
+  - Score every proposal
+  - Flag compliance gaps and risks
+  - Compare suppliers
+  - Committee review and approval
+  - Report with an audit trail
 metrics: []
 methodology: ''
 gallery: []
 challenges: ''
 lessons: ''
 results: ''
-roadmap: []
+roadmap:
+  - item: Predictive supplier intelligence
+    done: false
+  - item: Procurement benchmarking
+    done: false
+  - item: Contract performance monitoring
+    done: false
+  - item: Agentic AI workflows
+    done: false
+  - item: End-to-end procurement intelligence
+    done: false
 status: published
 sample: false

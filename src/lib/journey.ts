@@ -52,9 +52,9 @@ export function shortOrganization(name: string): string {
   return name.replace(/,?\s+(LLC|Inc\.?|Ltd\.?|Corp\.?)$/i, '').trim();
 }
 
-/** The part of a title before the first comma: "Business Analyst, Market Research" becomes "Business Analyst". */
+/** The part of a title before the first comma or colon: "Business Analyst: Market Research" becomes "Business Analyst". */
 export function shortRole(role: string): string {
-  return role.split(',')[0].trim();
+  return role.split(/[,:]/)[0].trim();
 }
 
 export function laneSpans(education: Edu[], experience: Exp[]): LaneSpan[] {

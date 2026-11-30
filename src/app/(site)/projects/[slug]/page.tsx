@@ -40,18 +40,22 @@ export default async function ProjectPage({ params }: Params) {
   const [project, projects, settings] = await Promise.all([getProject(slug), getProjects(), getSettings()]);
   if (!project) notFound();
 
-  const sections = [
-    { id: 'overview', title: 'Overview', body: project.overview },
-    { id: 'problem', title: 'The problem', body: project.problem },
-    { id: 'why', title: 'Why it matters', body: project.whyItMatters },
-    { id: 'solution', title: 'The solution', body: project.solution },
-    { id: 'audience', title: 'Who it is for', body: project.audience },
-    { id: 'architecture', title: 'Technical architecture', body: project.architecture },
-    { id: 'methodology', title: 'Methodology', body: project.methodology },
-    { id: 'challenges', title: 'Challenges', body: project.challenges },
-    { id: 'lessons', title: 'Lessons learned', body: project.lessons },
-    { id: 'results', title: 'Results and impact', body: project.results },
-  ].filter((s) => s.body && s.body.trim());
+  type Block = { id: string; title: string; body?: string | null; capabilities?: readonly { name: string; detail: string }[] };
+  const sections = (
+    [
+      { id: 'overview', title: 'Overview', body: project.overview },
+      { id: 'problem', title: 'The problem', body: project.problem },
+      { id: 'why', title: 'Why it matters', body: project.whyItMatters },
+      { id: 'solution', title: 'The solution', body: project.solution },
+      { id: 'capabilities', title: 'Core capabilities', capabilities: project.capabilities.filter((c) => c.name) },
+      { id: 'audience', title: 'Who it is for', body: project.audience },
+      { id: 'architecture', title: 'Technical architecture', body: project.architecture },
+      { id: 'methodology', title: 'Methodology', body: project.methodology },
+      { id: 'challenges', title: 'Challenges', body: project.challenges },
+      { id: 'lessons', title: 'Lessons learned', body: project.lessons },
+      { id: 'results', title: 'Results and impact', body: project.results },
+    ] as Block[]
+  ).filter((s) => (s.capabilities ? s.capabilities.length > 0 : Boolean(s.body?.trim())));
 
   const toc = [
     ...sections.map((s) => ({ id: s.id, title: s.title })),
@@ -222,7 +226,18 @@ export default async function ProjectPage({ params }: Params) {
               <h2 id={`${s.id}-title`} className="h3 mb-5">
                 {s.title}
               </h2>
-              <Paragraphs text={s.body} className="prose" />
+              {s.capabilities ? (
+                <ul className="grid gap-x-[var(--gutter)] gap-y-6 sm:grid-cols-2">
+                  {s.capabilities.map((c) => (
+                    <li key={c.name} className="border-t border-line pt-4">
+                      <h3 className="text-[1.0625rem] font-semibold tracking-[-0.01em]">{c.name}</h3>
+                      <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-fg/75">{c.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <Paragraphs text={s.body ?? ''} className="prose" />
+              )}
             </section>
           ))}
 

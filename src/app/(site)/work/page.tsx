@@ -12,7 +12,7 @@ import { aiPath } from '@/lib/ai-path';
 import { getEducation, getExperience, getProjects, getSettings, getSkills } from '@/lib/content';
 import { formatRange } from '@/lib/dates';
 import { findEvidence } from '@/lib/evidence';
-import { shortOrganization } from '@/lib/journey';
+import { shortOrganization, shortRole } from '@/lib/journey';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -42,7 +42,7 @@ export default async function WorkPage() {
 
   const sources = [
     ...experience.map((e) => ({
-      label: `${e.role.split(',')[0]}, ${shortOrganization(e.organization)}`,
+      label: `${shortRole(e.role)}, ${shortOrganization(e.organization)}`,
       href: `/journey#${e.slug}`,
       terms: [...e.skills, ...e.initiatives, ...e.responsibilities, ...e.achievements],
     })),

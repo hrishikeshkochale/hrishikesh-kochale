@@ -376,6 +376,10 @@ export default config({
         architecture: multiline('Technical architecture'),
         stack: list('Technology stack', 'Technology'),
         pipeline: list('How it works, step by step', 'Step'),
+        capabilities: fields.array(
+          fields.object({ name: fields.text({ label: 'Capability' }), detail: fields.text({ label: 'What it does', multiline: true }) }),
+          { label: 'Core capabilities', itemLabel: (p) => p.fields.name.value || 'Capability' },
+        ),
         metrics: fields.array(
           fields.object({ value: fields.text({ label: 'Figure' }), label: fields.text({ label: 'What it measures' }), note: fields.text({ label: 'Qualifier (for example "target")' }) }),
           { label: 'Key figures', itemLabel: (p) => `${p.fields.value.value} ${p.fields.label.value}`.trim() || 'Figure' },

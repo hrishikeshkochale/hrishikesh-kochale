@@ -1,5 +1,5 @@
 title: MLB Bet Prediction Model
-tagline: An end-to-end machine learning pipeline that predicts MLB game outcomes and backtests them against historical odds.
+tagline: An end-to-end machine learning pipeline that predicts MLB game outcomes, backtested against historical odds and then tested with real bets.
 year: ''
 stage: completed
 categories:
@@ -12,8 +12,9 @@ role: Sole developer
 overview: >-
   A Python pipeline that pulls historical play-by-play and team statistics
   from the MLB Stats API, engineers features from them, trains and tunes
-  three families of classifiers, and then checks the predictions against
-  historical betting odds for return and calibration.
+  three families of classifiers, checks the predictions against historical
+  betting odds for return and calibration, and was then tested live by
+  placing the bets it recommended.
 problem: >-
   Baseball outcomes are noisy, and a model that only looks accurate on the
   data it was trained on is worse than useless. The question was whether
@@ -46,7 +47,11 @@ pipeline:
   - Train XGBoost, Random Forest and Logistic Regression
   - Tune with 5-fold CV and GridSearchCV
   - Backtest against historical odds
+  - Test live with real bets
 metrics:
+  - value: 84%
+    label: of the model's recommended bets won when placed for real
+    note: ''
   - value: '~90%'
     label: classification accuracy on out-of-sample test data
     note: ''
@@ -60,9 +65,10 @@ gallery: []
 challenges: ''
 lessons: ''
 results: >-
-  About 90% classification accuracy on out-of-sample test data. The code,
-  Jupyter notebooks and evaluation reports are published on GitHub so the
-  results can be reproduced.
+  About 90% classification accuracy on out-of-sample test data. The real
+  test came next: the model's recommended bets were placed for real, and 84%
+  of them won. The code, Jupyter notebooks and evaluation reports are
+  published on GitHub so the results can be reproduced.
 roadmap: []
 repoUrl: https://github.com/hrishikeshkochale/Dynamic-MLB-Betting-Model-Probabilistic-Sports-Forecasting-using-Market-Machine-Learning-Features
 status: published

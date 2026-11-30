@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { getEducation, getExperience, getProjects } from '@/lib/content';
 import { yearOf } from '@/lib/dates';
-import { journeyEntries, laneSpans, shortInstitution } from '@/lib/journey';
+import { journeyEntries, laneSpans, shortInstitution, shortRole } from '@/lib/journey';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -73,7 +73,7 @@ export default async function JourneyPage() {
             </div>
             <div className="col-span-12 md:col-span-7">
               <p className="lede max-w-[44ch]">
-                {current ? `${current.role.split(',')[0]} at ${current.organization}. ` : ''}
+                {current ? `${shortRole(current.role)} at ${current.organization}. ` : ''}
                 Both master&rsquo;s degrees complete
                 {building.length ? `, and building ${building.map((p) => p.title).join(', ').replace(/, ([^,]*)$/, ' and $1')} on the side.` : '.'}
               </p>

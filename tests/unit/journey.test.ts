@@ -39,6 +39,7 @@ describe('journey names', () => {
     expect(shortOrganization('Creative Information Technology, Inc. (CITI)')).toBe('CITI');
     expect(shortOrganization('CodersData LLC')).toBe('CodersData');
     expect(shortRole('Business Analyst, Market Research and Business Development')).toBe('Business Analyst');
+    expect(shortRole('Business Analyst: Market Research & Business Development')).toBe('Business Analyst');
   });
 });
 

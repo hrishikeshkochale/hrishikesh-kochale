@@ -174,6 +174,7 @@ export const getCorpus = cache(async (): Promise<Passage[]> => {
         p.architecture,
         p.stack?.length ? `Stack: ${p.stack.join(', ')}.` : '',
         p.pipeline?.length ? `How it works: ${p.pipeline.join(', then ')}.` : '',
+        p.capabilities?.length ? `Capabilities: ${p.capabilities.map((c) => `${c.name}: ${c.detail}`).join(' ')}` : '',
         p.metrics?.length ? `Key figures: ${p.metrics.map((m) => `${m.value} ${m.label}${m.note ? ` (${m.note})` : ''}`).join('; ')}.` : '',
         p.challenges,
         p.methodology,

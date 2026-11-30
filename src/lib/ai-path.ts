@@ -24,8 +24,8 @@ export const aiPath: AiStep[] = [
     stage: 'Machine learning',
     when: 'Personal project',
     title: 'MLB prediction model',
-    detail: 'XGBoost, Random Forest and Logistic Regression over 30+ engineered features, cross-validated and backtested against the odds.',
-    figure: { value: '~90%', label: 'out-of-sample accuracy' },
+    detail: 'XGBoost, Random Forest and Logistic Regression over 30+ engineered features, cross-validated, backtested against the odds, then tested with real bets.',
+    figure: { value: '84%', label: 'of recommended bets won in live testing' },
     href: '/projects/mlb-bet-prediction-model',
   },
   {
