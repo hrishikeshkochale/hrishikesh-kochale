@@ -50,7 +50,7 @@ pipeline:
   - Test live with real bets
 metrics:
   - value: 84%
-    label: of the model's recommended bets won when placed for real
+    label: of recommended bets won over six weeks of live betting
     note: ''
   - value: '~90%'
     label: classification accuracy on out-of-sample test data
@@ -66,8 +66,8 @@ challenges: ''
 lessons: ''
 results: >-
   About 90% classification accuracy on out-of-sample test data. The real
-  test came next: the model's recommended bets were placed for real, and 84%
-  of them won. The code, Jupyter notebooks and evaluation reports are
+  test came next: the model's recommended bets were placed for real over
+  six weeks, and 84% of them won. The code, Jupyter notebooks and evaluation reports are
   published on GitHub so the results can be reproduced.
 roadmap: []
 repoUrl: https://github.com/hrishikeshkochale/Dynamic-MLB-Betting-Model-Probabilistic-Sports-Forecasting-using-Market-Machine-Learning-Features

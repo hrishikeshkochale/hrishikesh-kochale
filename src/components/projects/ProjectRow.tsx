@@ -17,6 +17,7 @@ export const STAGE_LABELS: Record<string, string> = {
   concept: 'Concept',
   poc: 'Proof of concept',
   building: 'Building',
+  testing: 'In data testing',
   live: 'Live',
   completed: 'Completed',
 };
@@ -39,7 +40,7 @@ export function StageMark({ stage }: { stage?: string | null }) {
       <span
         aria-hidden="true"
         className={`h-1.5 w-1.5 rounded-full ${
-          stage === 'building' ? 'pulse bg-blue' : stage === 'live' ? 'bg-blue' : stage === 'poc' || stage === 'concept' ? 'bg-gold' : 'bg-[var(--fg-muted)]'
+          stage === 'building' || stage === 'testing' ? 'pulse bg-blue' : stage === 'live' ? 'bg-blue' : stage === 'poc' || stage === 'concept' ? 'bg-gold' : 'bg-[var(--fg-muted)]'
         }`}
       />
       {STAGE_LABELS[stage] ?? stage}

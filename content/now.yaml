@@ -1,8 +1,8 @@
-updatedOn: 2026-11-22
+updatedOn: 2026-11-30
 building:
-  - RespondQik, an AI-powered platform for running proposal pursuits from solicitation to submission
-  - ProcureIQ, AI-assisted procurement intelligence
-  - The validation plan for Snout&About, a pet-centric social discovery platform
+  - RespondQik, an AI-powered platform for running proposal pursuits, now in data testing
+  - ProcureIQ, an AI-powered procurement evaluation and decision-support platform, now in data testing
+  - Snout&About, a pet-centric social discovery platform, being built as a proof of concept
 learning:
   - Power BI and DAX, working toward certification
 reading: []

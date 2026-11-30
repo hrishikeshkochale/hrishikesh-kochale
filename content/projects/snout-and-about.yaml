@@ -1,7 +1,7 @@
 title: Snout&About
 tagline: 'A pet-centric social discovery platform: pet profiles, nearby matches, owner messaging and safe public playdates.'
 year: '2026'
-stage: poc
+stage: building
 categories:
   - product
   - research
@@ -15,8 +15,9 @@ overview: >-
   their pets, discover compatible pets nearby, match when the interest is
   mutual, message the other owner and set up a safe playdate in a public
   place. A pet-focused social feed brings people back between playdates.
-  The project is at the proof-of-concept stage: the features and targets
-  below are hypotheses to validate, not claims about a running service.
+  The product is being built as a proof of concept: the features and
+  targets below are hypotheses to validate, not claims about a running
+  service.
 problem: >-
   Dog owners who want to socialize their dogs have no dedicated way to find
   compatible dogs nearby, or to introduce themselves to the owners safely.

@@ -165,7 +165,7 @@ export const getCorpus = cache(async (): Promise<Passage[]> => {
       url: `/projects/${p.slug}`,
       text: lines(
         `${p.title}${p.tagline ? `: ${p.tagline}` : ''}`,
-        p.stage && p.stage !== 'none' ? `Stage: ${p.stage === 'poc' ? 'proof of concept, not yet a running service' : p.stage}.` : '',
+        p.stage && p.stage !== 'none' ? `Stage: ${p.stage === 'poc' ? 'proof of concept, not yet a running service' : p.stage === 'testing' ? 'concept being built, now in data testing' : p.stage}.` : '',
         p.role ? `His role: ${p.role}.` : '',
         p.overview,
         p.problem,

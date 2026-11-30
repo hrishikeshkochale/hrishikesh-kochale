@@ -335,6 +335,7 @@ export default config({
             { label: 'Concept', value: 'concept' },
             { label: 'Proof of concept', value: 'poc' },
             { label: 'Building', value: 'building' },
+            { label: 'In data testing', value: 'testing' },
             { label: 'Live', value: 'live' },
             { label: 'Completed', value: 'completed' },
           ],
